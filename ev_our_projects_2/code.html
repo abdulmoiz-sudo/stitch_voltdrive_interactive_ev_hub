@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Projects Collection | VOLT EV</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;700;800&amp;family=Hanken+Grotesk:wght@400;600&amp;family=JetBrains+Mono:wght@500&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@100..900&amp;family=JetBrains+Mono:wght@100..900&amp;family=Sora:wght@100..900&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-tertiary-container": "#516177",
+                    "secondary-container": "#454950",
+                    "outline-variant": "#3a494b",
+                    "surface-bright": "#333b3b",
+                    "on-surface-variant": "#b9cacb",
+                    "inverse-primary": "#00696f",
+                    "on-background": "#dce4e4",
+                    "surface-container": "#192122",
+                    "on-error": "#690005",
+                    "on-primary-fixed-variant": "#004f54",
+                    "on-secondary-fixed": "#181c22",
+                    "surface-tint": "#00dbe7",
+                    "tertiary-fixed-dim": "#b7c8e1",
+                    "primary-fixed": "#74f5ff",
+                    "on-surface": "#dce4e4",
+                    "on-error-container": "#ffdad6",
+                    "error": "#ffb4ab",
+                    "primary": "#e1fdff",
+                    "background": "#0d1515",
+                    "inverse-on-surface": "#2a3232",
+                    "secondary-fixed-dim": "#c3c6cf",
+                    "on-secondary-fixed-variant": "#43474e",
+                    "on-primary-container": "#006a71",
+                    "primary-fixed-dim": "#00dbe7",
+                    "error-container": "#93000a",
+                    "surface-container-high": "#232b2c",
+                    "on-tertiary": "#213145",
+                    "primary-container": "#00f2ff",
+                    "tertiary-fixed": "#d3e4fe",
+                    "surface-container-low": "#151d1e",
+                    "surface-container-highest": "#2e3637",
+                    "secondary-fixed": "#dfe2eb",
+                    "on-primary-fixed": "#002022",
+                    "surface-dim": "#0d1515",
+                    "tertiary-container": "#ccdcf6",
+                    "surface": "#0d1515",
+                    "on-tertiary-fixed": "#0b1c30",
+                    "on-secondary-container": "#b5b8c1",
+                    "outline": "#849495",
+                    "inverse-surface": "#dce4e4",
+                    "tertiary": "#f5f7ff",
+                    "surface-container-lowest": "#080f10",
+                    "on-primary": "#00363a",
+                    "on-secondary": "#2d3137",
+                    "on-tertiary-fixed-variant": "#38485d",
+                    "surface-variant": "#2e3637",
+                    "secondary": "#c3c6cf"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "unit": "8px",
+                    "container-max": "1440px",
+                    "margin-mobile": "20px",
+                    "margin-desktop": "64px",
+                    "gutter": "24px"
+            },
+            "fontFamily": {
+                    "headline-lg-mobile": ["Sora"],
+                    "body-md": ["Hanken Grotesk"],
+                    "label-sm": ["JetBrains Mono"],
+                    "headline-lg": ["Sora"],
+                    "display-lg": ["Sora"]
+            },
+            "fontSize": {
+                    "headline-lg-mobile": ["28px", {"lineHeight": "1.2", "fontWeight": "700"}],
+                    "body-md": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                    "label-sm": ["12px", {"lineHeight": "1.0", "letterSpacing": "0.1em", "fontWeight": "500"}],
+                    "headline-lg": ["32px", {"lineHeight": "1.2", "fontWeight": "700"}],
+                    "display-lg": ["48px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "800"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        @keyframes fadeInScale {
+            0% { opacity: 0; transform: scale(0.95) translateY(20px); }
+            100% { opacity: 1; transform: scale(1) translateY(0); }
+        }
+        .project-card {
+            animation: fadeInScale 0.6s cubic-bezier(0.16, 1, 0.3, 1) both;
+        }
+        .glass-panel {
+            background: rgba(13, 21, 21, 0.6);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .glow-border {
+            border: 1px solid rgba(0, 242, 255, 0.1);
+            transition: border-color 0.3s ease;
+        }
+        .glow-border:hover {
+            border-color: rgba(0, 242, 255, 0.4);
+        }
+        @keyframes spin-fast {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        .animate-spin-fast {
+            animation: spin-fast 0.6s linear infinite;
+        }
+        /* Transition Overlay Styles */
+        .transition-overlay {
+            position: fixed;
+            inset: 0;
+            background: #0d1515;
+            z-index: 9998;
+            display: none;
+            opacity: 0;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            transition: opacity 0.5s ease;
+        }
+
+        #transition-logo-container {
+            position: fixed;
+            z-index: 9999;
+            pointer-events: none;
+            transition: all 0.8s cubic-bezier(0.7, 0, 0.3, 1);
+        }
+        .animate-spin-slow {
+            animation: spin 8s linear infinite;
+        }
+        @keyframes spin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body-md min-h-screen overflow-x-hidden">
+<!-- Transition Logo Placeholder (The Tire Logo) -->
+<div class="w-10 h-10" id="transition-logo-container">
+<div class="w-full h-full text-primary-container" id="logo-wrapper">
+<svg class="w-full h-full" viewbox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+<circle cx="50" cy="50" fill="none" r="45" stroke="currentColor" stroke-width="8"></circle>
+<circle cx="50" cy="50" fill="currentColor" r="10"></circle>
+<path d="M50 5 L50 95 M5 50 L95 50 M18 18 L82 82 M18 82 L82 18" stroke="currentColor" stroke-linecap="round" stroke-width="4"></path>
+<circle cx="50" cy="50" fill="none" r="35" stroke="currentColor" stroke-dasharray="4 4" stroke-width="2"></circle>
+</svg>
+</div>
+</div>
+<!-- Transition Overlay -->
+<div class="transition-overlay" id="page-transition">
+<div class="mt-48 text-center">
+<div class="font-label-sm text-label-sm text-primary-container tracking-[0.5em] uppercase opacity-0 transition-opacity duration-300 mb-2" id="loading-text">Syncing Data</div>
+<div class="font-display-lg text-display-lg text-primary-container opacity-0 transition-opacity duration-300" id="loading-counter">0%</div>
+</div>
+</div>
+<!-- Atmospheric Background -->
+<div class="fixed inset-0 z-0">
+<!-- STITCH_SHADER_START:ANIMATION_3 class="absolute inset-0 w-full h-full opacity-40" -->
+<div class="absolute inset-0 w-full h-full opacity-40" style="display:block;">
+<canvas id="shader-canvas-ANIMATION_3" style="display:block;width:100%;height:100%"></canvas>
+<script>
+(function() {
+  const canvas = document.getElementById('shader-canvas-ANIMATION_3');
+
+  // Sync the WebGL drawing-buffer size with the CSS-driven layout size.
+  // This fires on initial layout and whenever the element is resized.
+  function syncSize() {
+    const w = canvas.clientWidth  || 1280;
+    const h = canvas.clientHeight || 720;
+    if (canvas.width !== w || canvas.height !== h) {
+      canvas.width  = w;
+      canvas.height = h;
+    }
+  }
+  if (typeof ResizeObserver !== 'undefined') {
+    new ResizeObserver(syncSize).observe(canvas);
+  }
+  syncSize();
+
+  const gl = canvas.getContext('webgl') || canvas.getContext('experimental-webgl');
+  if (!gl) return;
+  const vs = `attribute vec2 a_position;
+varying vec2 v_texCoord;
+void main() {
+  v_texCoord = a_position * 0.5 + 0.5;
+  gl_Position = vec4(a_position, 0.0, 1.0);
+}`;
+  const fs = `precision highp float;
+varying vec2 v_texCoord;
+uniform float u_time;
+uniform vec2 u_resolution;
+uniform vec2 u_mouse;
+
+void main() {
+    vec2 uv = v_texCoord;
+    vec2 mouse = u_mouse / u_resolution;
+    
+    // Background glow
+    vec3 color = vec3(0.02, 0.05, 0.08); 
+    
+    // Cursor following light
+    float d = length(uv - mouse);
+    float glow = 0.05 / (d + 0.5);
+    color += vec3(0.0, 0.95, 1.0) * glow * 0.3;
+    
+    // Particle simulation
+    for(float i=1.0; i<15.0; i++) {
+        vec2 pos = vec2(
+            fract(sin(i * 12.34) * 456.78 + u_time * 0.05),
+            fract(cos(i * 56.78) * 123.45 + u_time * 0.08)
+        );
+        float p_dist = length(uv - pos);
+        float p_size = 0.001 + sin(u_time + i) * 0.0005;
+        color += vec3(0.0, 0.8, 1.0) * (p_size / (p_dist + 0.005));
+    }
+    
+    gl_FragColor = vec4(color, 1.0);
+}`;
+  function cs(type, src) {
+    const s = gl.createShader(type);
+    gl.shaderSource(s, src);
+    gl.compileShader(s);
+    return s;
+  }
+  const prog = gl.createProgram();
+  gl.attachShader(prog, cs(gl.VERTEX_SHADER, vs));
+  gl.attachShader(prog, cs(gl.FRAGMENT_SHADER, fs));
+  gl.linkProgram(prog);
+  gl.useProgram(prog);
+  const buf = gl.createBuffer();
+  gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1, 1,-1, -1,1, 1,1]), gl.STATIC_DRAW);
+  const pos = gl.getAttribLocation(prog, 'a_position');
+  gl.enableVertexAttribArray(pos);
+  gl.vertexAttribPointer(pos, 2, gl.FLOAT, false, 0, 0);
+  const uTime = gl.getUniformLocation(prog, 'u_time');
+  const uRes = gl.getUniformLocation(prog, 'u_resolution');
+  const uMouse = gl.getUniformLocation(prog, 'u_mouse');
+
+  // u_mouse is in pixel coordinates matching u_resolution (ShaderToy convention).
+  // Shaders that need normalized coords should use: u_mouse / u_resolution.
+  let mouse = { x: canvas.width / 2, y: canvas.height / 2 };
+  window.addEventListener('mousemove', (event) => {
+    const rect = canvas.getBoundingClientRect();
+    if (rect.width && rect.height) {
+      const nx = (event.clientX - rect.left) / rect.width;
+      const ny = 1.0 - (event.clientY - rect.top) / rect.height;
+      mouse.x = nx * canvas.width;
+      mouse.y = ny * canvas.height;
+    }
+  });
+
+  function render(t) {
+    if (typeof ResizeObserver === 'undefined') syncSize();
+    gl.viewport(0, 0, canvas.width, canvas.height);
+    if (uTime) gl.uniform1f(uTime, t * 0.001);
+    if (uRes) gl.uniform2f(uRes, canvas.width, canvas.height);
+    if (uMouse) gl.uniform2f(uMouse, mouse.x, mouse.y);
+    gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+    requestAnimationFrame(render);
+  }
+  render(0);
+})();
+</script>
+</div>
+<!-- STITCH_SHADER_END:ANIMATION_3 -->
+</div>
+<!-- Navigation Shell -->
+<nav class="fixed top-0 left-0 w-full z-50 bg-background/60 dark:bg-background/60 backdrop-blur-xl border-b border-outline-variant/10 shadow-[0_0_20px_rgba(0,242,255,0.1)]">
+<div class="flex justify-between items-center h-20 px-margin-desktop max-w-container-max mx-auto">
+<a class="flex items-center gap-4 group cursor-pointer nav-trigger" data-target="home" href="../lumina_ev_home_transition_system/code.html">
+<div class="w-10 h-10" id="header-logo-target"></div> <!-- Empty target for logo -->
+<span class="font-headline-lg text-headline-lg font-black text-primary-container tracking-tighter">VOLT EV</span>
+</a>
+<div class="hidden md:flex items-center gap-8">
+<a class="nav-trigger font-body-md text-body-md uppercase tracking-widest text-on-surface-variant hover:text-primary transition-colors" data-target="home" href="../lumina_ev_home_transition_system/code.html">Home</a>
+<a class="nav-trigger font-body-md text-body-md uppercase tracking-widest text-on-surface-variant hover:text-primary transition-colors" data-target="product" href="../lumina_ev_product_detail_2/code.html">Product</a>
+<a class="nav-trigger font-body-md text-body-md uppercase tracking-widest text-primary font-bold border-b-2 border-primary-container pb-1" data-target="projects" href="./code.html">Projects</a>
+<a class="nav-trigger font-body-md text-body-md uppercase tracking-widest text-on-surface-variant hover:text-primary transition-colors" data-target="blogs" href="../lumina_ev_join_the_future/code.html?v=2">Blogs</a>
+<a class="nav-trigger font-body-md text-body-md uppercase tracking-widest text-on-surface-variant hover:text-primary transition-colors" data-target="about" href="../lumina_ev_about_us_2/code.html">About Us</a>
+<a class="nav-trigger font-body-md text-body-md uppercase tracking-widest text-on-surface-variant hover:text-primary transition-colors" data-target="contact" href="../lumina_ev_contact_us_2/code.html">Contact</a>
+</div>
+<a class="nav-trigger px-6 py-2 bg-primary-container text-on-primary-container font-label-sm rounded-full font-bold hover:shadow-[0_0_15px_rgba(0,242,255,0.5)] transition-all duration-300 active:scale-95 flex items-center justify-center" data-target="contact" href="../lumina_ev_contact_us_2/code.html">
+                TEST DRIVE
+            </a>
+</div>
+</nav>
+
+<!-- Main Content Canvas -->
+<main class="relative z-10 pt-32 pb-24 px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto">
+<!-- Header Section -->
+<header class="mb-16">
+<div class="flex items-center gap-2 mb-4">
+<span class="w-12 h-[1px] bg-primary-container"></span>
+<span class="font-label-sm text-label-sm text-primary-container uppercase">Performance Portfolio</span>
+</div>
+<h1 class="font-display-lg text-display-lg md:text-display-lg text-on-background max-w-2xl">
+                The Next Generation of <span class="text-primary-fixed-dim">Electric Excellence</span>.
+            </h1>
+</header>
+<!-- Project Grid -->
+<div class="grid grid-cols-2 md:grid-cols-3 gap-gutter">
+<!-- Project Card 1 -->
+<div class="project-card glass-panel rounded-xl overflow-hidden glow-border group" style="animation-delay: 100ms;">
+<div class="relative aspect-[4/5] overflow-hidden">
+<div class="bg-cover bg-center w-full h-full transform group-hover:scale-110 transition-transform duration-700" data-alt="A sleek, aerodynamic electric supercar in a metallic midnight blue finish, parked in a high-tech minimalist garage with glowing cyan accent lights. The car features sharp geometric lines and a futuristic silhouette, reflecting the advanced sustainable engineering of the VOLT EV brand. High-contrast studio lighting emphasizes the polished glass-like surfaces and carbon fiber details." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCNrPH_w3deAUogu_lduxq_ls9lA7TICFAU_gKCFfPZVhUG0h6UWJtFLKawpSZ6pY41WtqDy_JGQzn_DlZxc507VqyPAaHnSfxgy0Ij0m3iVWGmE9KZzUxQj3BzBBSJnJ8nw3uMntF_a4GSXGPrxVXLpTb-gIdWYtEZvQqLvoZZ4t7tTFdDLcudFAoBs-EqwsGdESsYhU01oDiy2hVRPEe2k1C-gUFasOcKEKyk1r78RzMAG5dmcJy-1EPPeAud5Fu9nBMYkG0d5wFM')"></div>
+<div class="absolute inset-0 bg-gradient-to-t from-background via-transparent to-transparent opacity-60"></div>
+<div class="absolute top-4 right-4 bg-surface-container-highest/80 backdrop-blur-md px-3 py-1 rounded-full flex items-center gap-2">
+<span class="material-symbols-outlined text-primary-container text-sm">bolt</span>
+<span class="font-label-sm text-[10px] text-on-surface">98% BATT</span>
+</div>
+</div>
+<div class="p-6">
+<p class="font-label-sm text-label-sm text-on-tertiary-container mb-1 uppercase">Series Alpha</p>
+<h3 class="font-headline-lg text-headline-lg text-on-surface mb-4">VOLT GT-X</h3>
+<div class="flex items-center justify-between gap-4">
+<div class="flex flex-col">
+<span class="font-label-sm text-[10px] text-outline">Starting at</span>
+<span class="font-label-sm text-body-md text-primary-container">$124,900</span>
+</div>
+<button class="bg-on-primary-fixed-variant hover:bg-primary-container text-primary-fixed hover:text-on-primary-container transition-all p-3 rounded-lg group-hover:shadow-[0_0_10px_rgba(0,242,255,0.3)]">
+<span class="material-symbols-outlined">shopping_cart</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Project Card 2 -->
+<div class="project-card glass-panel rounded-xl overflow-hidden glow-border group" style="animation-delay: 200ms;">
+<div class="relative aspect-[4/5] overflow-hidden">
+<div class="bg-cover bg-center w-full h-full transform group-hover:scale-110 transition-transform duration-700" data-alt="A luxury electric SUV designed for sustainable exploration, shown traversing a futuristic mountain highway at dusk. The vehicle's headlamps emit a brilliant cyan glow, cutting through the misty atmosphere. The design is minimal and expansive, with a deep indigo color palette and subtle metallic highlights reflecting the premium electric powertrain within." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDiqYKCcrl5o3JbbQYpfCz-VLQlTTGTSnShpdIRQryo0ZMJAdnkl_E1jxCgvviqqxlWDaxbOXjxeBox3IMts2bjXrGC-ju4ix03mR3_TiRKTERTERtZNFmKkC3pUU8Gn6H7zQ1A38Cu4KchH0YL6Kw1aLuHZkdyps5JAaCe0VDUxgBaDDLjyY2ONHBRkE8ALnjEreCrQGxW--EzopSg5K3frcsIipypF3DQiCRp6d8puIMKSp_o4ShE1OgC5_ZFlCJVP_t9E50uc4ht')"></div>
+<div class="absolute inset-0 bg-gradient-to-t from-background via-transparent to-transparent opacity-60"></div>
+<div class="absolute top-4 right-4 bg-surface-container-highest/80 backdrop-blur-md px-3 py-1 rounded-full flex items-center gap-2">
+<span class="material-symbols-outlined text-primary-container text-sm">distance</span>
+<span class="font-label-sm text-[10px] text-on-surface">620 KM</span>
+</div>
+</div>
+<div class="p-6">
+<p class="font-label-sm text-label-sm text-on-tertiary-container mb-1 uppercase">Adventure Series</p>
+<h3 class="font-headline-lg text-headline-lg text-on-surface mb-4">VOLT TERRA</h3>
+<div class="flex items-center justify-between gap-4">
+<div class="flex flex-col">
+<span class="font-label-sm text-[10px] text-outline">Starting at</span>
+<span class="font-label-sm text-body-md text-primary-container">$89,000</span>
+</div>
+<button class="bg-on-primary-fixed-variant hover:bg-primary-container text-primary-fixed hover:text-on-primary-container transition-all p-3 rounded-lg">
+<span class="material-symbols-outlined">shopping_cart</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Project Card 3 -->
+<div class="project-card glass-panel rounded-xl overflow-hidden glow-border group" style="animation-delay: 300ms;">
+<div class="relative aspect-[4/5] overflow-hidden">
+<div class="bg-cover bg-center w-full h-full transform group-hover:scale-110 transition-transform duration-700" data-alt="A minimalist, compact electric city car for urban professionals, parked against a backdrop of a high-tech smart city with glowing architecture. The car is finished in a matte slate gray with neon cyan trim. The scene is shot in high-fidelity with a shallow depth of field, emphasizing the crisp edges and sophisticated glassmorphic surfaces of the vehicle." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDvE4SvxpHD2wUA334ITNDk0477sZ4Au-_4FGOLnOK5wp5qhgAV74kKHvM5tfbaT6EalRZF7ueJSdylEF9AbzEPshrLjhmEsNNRNyDhbfC1wTBVE1ArYLx4_hMzRZLLssLVRUFQB2Z1VxWea3jdW-mFHKQYFoFi21pgC7LuYTLTJ0rfRx_0wzQrNc_g0vC_54TNG0ny9EGZhPsA9C47hyBCvqE234m1Ti9odDpC1Z7aZoNgAxTrWHRN2wLTzUc6aMt5uzrE8xrgVLwS')"></div>
+<div class="absolute inset-0 bg-gradient-to-t from-background via-transparent to-transparent opacity-60"></div>
+<div class="absolute top-4 right-4 bg-surface-container-highest/80 backdrop-blur-md px-3 py-1 rounded-full flex items-center gap-2">
+<span class="material-symbols-outlined text-primary-container text-sm">schedule</span>
+<span class="font-label-sm text-[10px] text-on-surface">15M CHARGE</span>
+</div>
+</div>
+<div class="p-6">
+<p class="font-label-sm text-label-sm text-on-tertiary-container mb-1 uppercase">Urban Series</p>
+<h3 class="font-headline-lg text-headline-lg text-on-surface mb-4">VOLT CITY</h3>
+<div class="flex items-center justify-between gap-4">
+<div class="flex flex-col">
+<span class="font-label-sm text-[10px] text-outline">Starting at</span>
+<span class="font-label-sm text-body-md text-primary-container">$45,500</span>
+</div>
+<button class="bg-on-primary-fixed-variant hover:bg-primary-container text-primary-fixed hover:text-on-primary-container transition-all p-3 rounded-lg">
+<span class="material-symbols-outlined">shopping_cart</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Project Card 4 -->
+<div class="project-card glass-panel rounded-xl overflow-hidden glow-border group" style="animation-delay: 400ms;">
+<div class="relative aspect-[4/5] overflow-hidden">
+<div class="bg-cover bg-center w-full h-full transform group-hover:scale-110 transition-transform duration-700" data-alt="A high-performance electric motorcycle with a naked frame design, exposing the intricate glowing cyan battery cells and electric motor. The bike is displayed on a dark obsidian platform with dramatic top-down lighting. The mood is aggressive, precise, and technologically advanced, echoing the premium EV performance DNA." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDn3y95UTsgdN74EhKRxpJ9tE3V4Uwb0dSMEcshap0GMJEocOx4SAYyahy1BdvEn8uPDXBtNGuu87g1vOExLn-oSnaSyS-YU9jvMv7QcvC9HpSaR0SeqQYChIsazDd7GSbnYb5wIbaFAa83Er3SzgHzs6CbbqhBFUO7plG9YM9fCN0TCZ3lclRzjBHaYBrGrS8EIp4d0g9N10Buve1ooEw8R_hRF3tMfk1UVTPlqIA0t0Z08A36vCco3S7PTaHEpgws2T9H0P-svKf5')"></div>
+<div class="absolute inset-0 bg-gradient-to-t from-background via-transparent to-transparent opacity-60"></div>
+<div class="absolute top-4 right-4 bg-surface-container-highest/80 backdrop-blur-md px-3 py-1 rounded-full flex items-center gap-2">
+<span class="material-symbols-outlined text-primary-container text-sm">speed</span>
+<span class="font-label-sm text-[10px] text-on-surface">240 KM/H</span>
+</div>
+</div>
+<div class="p-6">
+<p class="font-label-sm text-label-sm text-on-tertiary-container mb-1 uppercase">Two-Wheel Series</p>
+<h3 class="font-headline-lg text-headline-lg text-on-surface mb-4">VOLT PULSE</h3>
+<div class="flex items-center justify-between gap-4">
+<div class="flex flex-col">
+<span class="font-label-sm text-[10px] text-outline">Starting at</span>
+<span class="font-label-sm text-body-md text-primary-container">$22,000</span>
+</div>
+<button class="bg-on-primary-fixed-variant hover:bg-primary-container text-primary-fixed hover:text-on-primary-container transition-all p-3 rounded-lg">
+<span class="material-symbols-outlined">shopping_cart</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Project Card 5 -->
+<div class="project-card glass-panel rounded-xl overflow-hidden glow-border group" style="animation-delay: 500ms;">
+<div class="relative aspect-[4/5] overflow-hidden">
+<div class="bg-cover bg-center w-full h-full transform group-hover:scale-110 transition-transform duration-700" data-alt="An electric cargo delivery drone fleet, featuring quad-rotor technology and a sleek aerodynamic shell. The drones are flying over a sustainable forest city at sunrise. The soft warm light of the sun mixes with the cool cyan telemetry lights of the drones, creating a harmonious and futuristic atmosphere of sustainability and precision." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAAz56jrOE-krVLINkaW-rMmabJhKyjduVwSGiFDUjTIwnZr0R59-ZTeebD_npaz73FOkWhT6F_UeT5Tpyuq2tVwsqPe6rubM08qaSe8y7PHy9tPkEwMLeIFkF-sPTiiKpBCvQlHWU8lmKX7GmMwz1xg7XtRFM6nJQ2sBlc4D2HTWNTeYR25eg9xecd94dQ7dDu3VbOcbHK7sY2YKpE531UyshTKUu_VooeWExs_ad1Pm-pXI0G6OANX7l6gAqTpH-AkSgr5_OtFF75')"></div>
+<div class="absolute inset-0 bg-gradient-to-t from-background via-transparent to-transparent opacity-60"></div>
+<div class="absolute top-4 right-4 bg-surface-container-highest/80 backdrop-blur-md px-3 py-1 rounded-full flex items-center gap-2">
+<span class="material-symbols-outlined text-primary-container text-sm">air</span>
+<span class="font-label-sm text-[10px] text-on-surface">SKY READY</span>
+</div>
+</div>
+<div class="p-6">
+<p class="font-label-sm text-label-sm text-on-tertiary-container mb-1 uppercase">Logistics Series</p>
+<h3 class="font-headline-lg text-headline-lg text-on-surface mb-4">VOLT AERO</h3>
+<div class="flex items-center justify-between gap-4">
+<div class="flex flex-col">
+<span class="font-label-sm text-[10px] text-outline">Subscription</span>
+<span class="font-label-sm text-body-md text-primary-container">$4,999/mo</span>
+</div>
+<button class="bg-on-primary-fixed-variant hover:bg-primary-container text-primary-fixed hover:text-on-primary-container transition-all p-3 rounded-lg">
+<span class="material-symbols-outlined">shopping_cart</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Project Card 6 -->
+<div class="project-card glass-panel rounded-xl overflow-hidden glow-border group" style="animation-delay: 600ms;">
+<div class="relative aspect-[4/5] overflow-hidden">
+<div class="bg-cover bg-center w-full h-full transform group-hover:scale-110 transition-transform duration-700" data-alt="A heavy-duty electric semi-truck designed for zero-emission long-haul transport. The truck is massive yet aerodynamic, with a polished black chrome finish and integrated vertical light bars in electric cyan. It is shown charging at a futuristic port under a starry sky, symbolizing the transition to a sustainable global supply chain." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCuPSS9XUaE-2lgcuygJAFjvh1FGl1aVBs-C3biuYS4Ea6Jxv8HcuokUbdZA8LVBoltfE3ZeeIzSwKbhjkK1-O7MqdTDpCFc9LlqsU6NsqqDx4pjt0myuua-EQ-4Plg7oY2qhE1p9WRhJ67_1lG_WsUXnRG5GrqvvnMZKeKhLSKNJYlPKMpj11iMGza8UMJEeIGGkvehSdkRmuwiyuYX7ZrbOQQ2rE1YjI3H7WlaNlk-4TSGdDpe4_R3bxpN3f-NPQOr1GmpqQD7ewQ')"></div>
+<div class="absolute inset-0 bg-gradient-to-t from-background via-transparent to-transparent opacity-60"></div>
+<div class="absolute top-4 right-4 bg-surface-container-highest/80 backdrop-blur-md px-3 py-1 rounded-full flex items-center gap-2">
+<span class="material-symbols-outlined text-primary-container text-sm">precision_manufacturing</span>
+<span class="font-label-sm text-[10px] text-on-surface">500 TONS</span>
+</div>
+</div>
+<div class="p-6">
+<p class="font-label-sm text-label-sm text-on-tertiary-container mb-1 uppercase">Heavy Duty</p>
+<h3 class="font-headline-lg text-headline-lg text-on-surface mb-4">VOLT TITAN</h3>
+<div class="flex items-center justify-between gap-4">
+<div class="flex flex-col">
+<span class="font-label-sm text-[10px] text-outline">Starting at</span>
+<span class="font-label-sm text-body-md text-primary-container">$310,000</span>
+</div>
+<button class="bg-on-primary-fixed-variant hover:bg-primary-container text-primary-fixed hover:text-on-primary-container transition-all p-3 rounded-lg">
+<span class="material-symbols-outlined">shopping_cart</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Footer -->
+<footer class="relative z-10 w-full py-12 bg-surface-container-lowest dark:bg-surface-container-lowest border-t border-outline-variant/20">
+<div class="flex flex-col md:flex-row justify-between items-center gap-gutter px-margin-desktop max-w-container-max mx-auto">
+<div class="flex flex-col items-center md:items-start gap-4">
+<div class="font-headline-lg text-headline-lg font-bold text-on-surface">VOLT</div>
+<p class="font-label-sm text-label-sm text-on-tertiary-container">© 2024 VOLT Electric Performance. All rights reserved.</p>
+</div>
+<div class="flex flex-wrap justify-center gap-8">
+<a class="font-label-sm text-label-sm text-on-tertiary-container hover:text-primary transition-opacity hover:opacity-80" href="#">Privacy Policy</a>
+<a class="font-label-sm text-label-sm text-on-tertiary-container hover:text-primary transition-opacity hover:opacity-80" href="#">Terms of Service</a>
+<a class="font-label-sm text-label-sm text-on-tertiary-container hover:text-primary transition-opacity hover:opacity-80" href="#">Investors</a>
+<a class="font-label-sm text-label-sm text-on-tertiary-container hover:text-primary transition-opacity hover:opacity-80" href="#">Press Kit</a>
+</div>
+</div>
+</footer>
+<script>
+        function handleTransition() {
+            const body = document.body;
+            const overlay = document.getElementById('overlay');
+            const logo = document.getElementById('transition-logo');
+            
+            body.classList.add('transitioning');
+            
+            // Logic for "logo moves to center"
+            // The overlay is already centered, we simulate the feeling of it arriving there
+            setTimeout(() => {
+                window.location.reload(); // Simulate navigation/reset for demo
+            }, 2000);
+        }
+
+        // Entrance animation orchestration
+        document.addEventListener('DOMContentLoaded', () => {
+            const cards = document.querySelectorAll('.project-card');
+            cards.forEach((card, index) => {
+                card.style.animationDelay = `${(index + 1) * 150}ms`;
+            });
+        });
+
+        // Micro-interaction for hover glow following mouse
+        document.querySelectorAll('.glass-panel').forEach(card => {
+            card.addEventListener('mousemove', e => {
+                const rect = card.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+                card.style.setProperty('--mouse-x', `${x}px`);
+                card.style.setProperty('--mouse-y', `${y}px`);
+            });
+        });
+    </script>
+</body></html>

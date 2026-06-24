@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>VOLT EV | Lumina Performance</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;700;800&amp;family=Hanken+Grotesk:wght@400;600&amp;family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-tertiary-container": "#516177",
+                    "secondary-container": "#454950",
+                    "outline-variant": "#3a494b",
+                    "surface-bright": "#333b3b",
+                    "on-surface-variant": "#b9cacb",
+                    "inverse-primary": "#00696f",
+                    "on-background": "#dce4e4",
+                    "surface-container": "#192122",
+                    "on-error": "#690005",
+                    "on-primary-fixed-variant": "#004f54",
+                    "on-secondary-fixed": "#181c22",
+                    "surface-tint": "#00dbe7",
+                    "tertiary-fixed-dim": "#b7c8e1",
+                    "primary-fixed": "#74f5ff",
+                    "on-surface": "#dce4e4",
+                    "on-error-container": "#ffdad6",
+                    "error": "#ffb4ab",
+                    "primary": "#e1fdff",
+                    "background": "#0d1515",
+                    "inverse-on-surface": "#2a3232",
+                    "secondary-fixed-dim": "#c3c6cf",
+                    "on-secondary-fixed-variant": "#43474e",
+                    "on-primary-container": "#006a71",
+                    "primary-fixed-dim": "#00dbe7",
+                    "error-container": "#93000a",
+                    "surface-container-high": "#232b2c",
+                    "on-tertiary": "#213145",
+                    "primary-container": "#00f2ff",
+                    "tertiary-fixed": "#d3e4fe",
+                    "surface-container-low": "#151d1e",
+                    "surface-container-highest": "#2e3637",
+                    "secondary-fixed": "#dfe2eb",
+                    "on-primary-fixed": "#002022",
+                    "surface-dim": "#0d1515",
+                    "tertiary-container": "#ccdcf6",
+                    "surface": "#0d1515",
+                    "on-tertiary-fixed": "#0b1c30",
+                    "on-secondary-container": "#b5b8c1",
+                    "outline": "#849495",
+                    "inverse-surface": "#dce4e4",
+                    "tertiary": "#f5f7ff",
+                    "surface-container-lowest": "#080f10",
+                    "on-primary": "#00363a",
+                    "on-secondary": "#2d3137",
+                    "on-tertiary-fixed-variant": "#38485d",
+                    "surface-variant": "#2e3637",
+                    "secondary": "#c3c6cf"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "unit": "8px",
+                    "container-max": "1440px",
+                    "margin-mobile": "20px",
+                    "margin-desktop": "64px",
+                    "gutter": "24px"
+            },
+            "fontFamily": {
+                    "headline-lg-mobile": ["Sora"],
+                    "body-md": ["Hanken Grotesk"],
+                    "label-sm": ["JetBrains Mono"],
+                    "headline-lg": ["Sora"],
+                    "display-lg": ["Sora"]
+            },
+            "fontSize": {
+                    "headline-lg-mobile": ["28px", {"lineHeight": "1.2", "fontWeight": "700"}],
+                    "body-md": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                    "label-sm": ["12px", {"lineHeight": "1.0", "letterSpacing": "0.1em", "fontWeight": "500"}],
+                    "headline-lg": ["32px", {"lineHeight": "1.2", "fontWeight": "700"}],
+                    "display-lg": ["48px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "800"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body {
+            background-color: #0d1515;
+            cursor: none;
+            overflow-x: hidden;
+        }
+        
+        .custom-cursor {
+            width: 40px;
+            height: 40px;
+            border: 2px solid #00f2ff;
+            border-radius: 50%;
+            position: fixed;
+            pointer-events: none;
+            z-index: 10000;
+            transition: transform 0.1s ease-out, width 0.3s ease, height 0.3s ease;
+            transform: translate(-50%, -50%);
+            mix-blend-mode: screen;
+        }
+
+        .custom-cursor::after {
+            content: '';
+            width: 4px;
+            height: 4px;
+            background: #00f2ff;
+            border-radius: 50%;
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
+
+        .glass-card {
+            background: rgba(13, 21, 21, 0.6);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .glow-hover:hover {
+            box-shadow: 0 0 25px rgba(0, 242, 255, 0.5);
+            transform: translateY(-2px);
+        }
+
+        @keyframes spin-slow {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        .animate-spin-slow {
+            animation: spin-slow 12s linear infinite;
+        }
+
+        @keyframes spin-fast {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        .animate-spin-fast {
+            animation: spin-fast 0.6s linear infinite;
+        }
+
+        .interactive-text {
+            background: linear-gradient(to right, #e1fdff, #00dbe7);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            transition: all 0.5s ease;
+        }
+
+        .transition-overlay {
+            position: fixed;
+            inset: 0;
+            background: #0d1515;
+            z-index: 9998;
+            display: none;
+            opacity: 0;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            transition: opacity 0.5s ease;
+        }
+
+        .video-container {
+            mask-image: linear-gradient(to bottom, black 80%, transparent 100%);
+        }
+
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+
+        /* Transition Logo Styles */
+        #transition-logo-container {
+            position: fixed;
+            z-index: 9999;
+            pointer-events: none;
+            transition: all 0.8s cubic-bezier(0.7, 0, 0.3, 1);
+        }
+    </style>
+</head>
+<body class="font-body-md text-on-background selection:bg-primary-container selection:text-on-primary-container">
+<!-- Custom Cursor -->
+<div class="custom-cursor hidden md:block" id="cursor"></div>
+<!-- Transition Logo Placeholder (The Tire Logo) -->
+<div class="w-10 h-10" id="transition-logo-container">
+<div class="w-full h-full text-primary-container" id="logo-wrapper">
+<svg class="w-full h-full" viewbox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+<circle cx="50" cy="50" fill="none" r="45" stroke="currentColor" stroke-width="8"></circle>
+<circle cx="50" cy="50" fill="currentColor" r="10"></circle>
+<path d="M50 5 L50 95 M5 50 L95 50 M18 18 L82 82 M18 82 L82 18" stroke="currentColor" stroke-linecap="round" stroke-width="4"></path>
+<circle cx="50" cy="50" fill="none" r="35" stroke="currentColor" stroke-dasharray="4 4" stroke-width="2"></circle>
+</svg>
+</div>
+</div>
+<!-- Transition Overlay -->
+<div class="transition-overlay" id="page-transition">
+<div class="mt-48 text-center">
+<div class="font-label-sm text-label-sm text-primary-container tracking-[0.5em] uppercase opacity-0 transition-opacity duration-300 mb-2" id="loading-text">Loading</div>
+<div class="font-display-lg text-display-lg text-primary-container opacity-0 transition-opacity duration-300" id="loading-counter">0%</div>
+</div>
+</div>
+<!-- TopNavBar -->
+<nav class="fixed top-0 left-0 w-full z-50 bg-background/60 backdrop-blur-xl border-b border-outline-variant/10 shadow-[0_0_20px_rgba(0,242,255,0.1)] h-20">
+<div class="flex justify-between items-center h-full px-margin-desktop max-w-container-max mx-auto">
+<a class="flex items-center gap-4 group cursor-pointer nav-trigger" data-target="home" href="./code.html">
+<div class="w-10 h-10" id="header-logo-target"></div> <!-- Empty target for logo -->
+<span class="font-headline-lg text-headline-lg font-black text-primary-container">VOLT EV</span>
+</a>
+<div class="hidden md:flex gap-8">
+<a class="nav-trigger font-body-md text-body-md uppercase tracking-widest text-primary font-bold border-b-2 border-primary-container pb-1" data-target="home" href="./code.html">Home</a>
+<a class="nav-trigger font-body-md text-body-md uppercase tracking-widest text-on-surface-variant hover:text-primary transition-colors" data-target="product" href="../lumina_ev_product_detail_2/code.html">Product</a>
+<a class="nav-trigger font-body-md text-body-md uppercase tracking-widest text-on-surface-variant hover:text-primary transition-colors" data-target="projects" href="../lumina_ev_our_projects_2/code.html">Projects</a>
+<a class="nav-trigger font-body-md text-body-md uppercase tracking-widest text-on-surface-variant hover:text-primary transition-colors" data-target="blogs" href="../lumina_ev_join_the_future/code.html?v=2">Blogs</a>
+<a class="nav-trigger font-body-md text-body-md uppercase tracking-widest text-on-surface-variant hover:text-primary transition-colors" data-target="about" href="../lumina_ev_about_us_2/code.html">About Us</a>
+<a class="nav-trigger font-body-md text-body-md uppercase tracking-widest text-on-surface-variant hover:text-primary transition-colors" data-target="contact" href="../lumina_ev_contact_us_2/code.html">Contact</a>
+</div>
+<a class="nav-trigger bg-primary-container text-on-primary-container px-6 py-2 rounded-full font-label-sm text-label-sm uppercase tracking-widest font-bold glow-hover transition-all duration-300 active:scale-95 flex items-center justify-center" data-target="contact" href="../lumina_ev_contact_us_2/code.html">
+            Test Drive
+        </a>
+</div>
+</nav>
+<!-- Main Content Canvas -->
+<main class="relative min-h-screen pt-20">
+<!-- Hero Section -->
+<section class="relative h-[calc(100vh-80px)] flex items-center overflow-hidden">
+<div class="absolute inset-0 z-0 video-container">
+<div class="absolute inset-0 bg-background/40 z-10"></div>
+<video autoplay="" class="w-full h-full object-cover" loop="" muted="" playsinline="">
+<source src="https://assets.mixkit.co/videos/preview/mixkit-futuristic-city-at-night-with-blue-neon-lights-34538-large.mp4" type="video/mp4"/>
+</video>
+</div>
+<div class="relative z-20 px-margin-desktop w-full max-w-container-max mx-auto">
+<div class="max-w-3xl">
+<h1 class="font-display-lg text-display-lg mb-6 leading-none">
+<span class="block text-primary-fixed-dim mb-2 opacity-80 font-label-sm uppercase tracking-[0.4em]">Engineered Silence</span>
+<span class="interactive-text cursor-default" id="hero-title">BORN FROM ELECTRIC PERFORMANCE.</span>
+</h1>
+<p class="font-body-md text-body-md text-on-surface-variant mb-10 max-w-xl">
+                    Experience the raw torque and sophisticated aerodynamics of the Lumina series. Our most advanced drivetrain ever, housed in a glassmorphic masterpiece.
+                </p>
+<div class="flex flex-wrap gap-6">
+<a href="../lumina_ev_product_detail_2/code.html" class="bg-primary-container text-on-primary-container px-10 py-4 rounded-full font-label-sm text-label-sm uppercase tracking-widest font-bold glow-hover flex items-center gap-3 nav-trigger" data-target="lumina">
+                        Explore Lumina 
+                        <span class="material-symbols-outlined">arrow_forward</span>
+</a>
+<a href="../lumina_ev_product_detail_2/code.html" class="border-2 border-primary-container/30 hover:border-primary-container text-primary px-10 py-4 rounded-full font-label-sm text-label-sm uppercase tracking-widest font-bold transition-all backdrop-blur-md nav-trigger flex items-center justify-center" data-target="config">
+                        Configure
+                    </a>
+</div>
+</div>
+</div>
+<div class="absolute bottom-10 right-margin-desktop z-20 hidden lg:flex flex-col gap-4 text-right">
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm text-primary-fixed-dim uppercase">Range Est.</span>
+<span class="font-headline-lg text-headline-lg text-primary">840<span class="text-body-md ml-1">km</span></span>
+</div>
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm text-primary-fixed-dim uppercase">0-100 km/h</span>
+<span class="font-headline-lg text-headline-lg text-primary">2.1<span class="text-body-md ml-1">s</span></span>
+</div>
+</div>
+</section>
+<!-- Secondary Video Showcase -->
+<section class="py-32 px-margin-desktop max-w-container-max mx-auto relative">
+<div class="flex justify-between items-end mb-16">
+<div class="max-w-xl">
+<h2 class="font-headline-lg text-headline-lg text-primary mb-4 uppercase">Mastery of Motion</h2>
+<p class="text-on-surface-variant">Discover the intricate design details that define the next generation of performance electric vehicles.</p>
+</div>
+<div class="flex gap-4">
+<button class="w-12 h-12 rounded-full border border-outline-variant flex items-center justify-center hover:bg-primary-container hover:text-on-primary-container transition-all">
+<span class="material-symbols-outlined">chevron_left</span>
+</button>
+<button class="w-12 h-12 rounded-full border border-outline-variant flex items-center justify-center hover:bg-primary-container hover:text-on-primary-container transition-all">
+<span class="material-symbols-outlined">chevron_right</span>
+</button>
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-12 gap-gutter h-[600px]">
+<div class="md:col-span-7 glass-card rounded-3xl overflow-hidden relative group">
+<div class="absolute inset-0 bg-gradient-to-t from-background to-transparent opacity-60 z-10"></div>
+<div class="absolute inset-0 bg-cover bg-center" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCIpBh-nETMjpJXzKIdgluNp5LzFcl1xk1w3DmteYOKuwGtbfStqispJODDynuFAvA8kzvF2a6Lklhb1YXO9xPmNk-OijjJX2QMmnTtMK_tUCKYBhYptCzCQS47GgcRvBpNw40a2ihOI8tTC6XJiy5bBr22ZGc1iOhH8iC-kwUuoAWipqIAk3j85bDVmZlBaUyI3PAGooNZfnTvawJeTOTE2f4XoUIFLY-DY4wgoq1WXFrbyaH4ZaT9quGb0-zPaI7zyv-Spml8r8aJ')"></div>
+<div class="absolute bottom-8 left-8 z-20">
+<span class="font-label-sm text-label-sm text-primary-container uppercase mb-2 block">Advanced Aero</span>
+<h3 class="font-headline-lg text-headline-lg text-primary">Active Dynamics</h3>
+</div>
+</div>
+<div class="md:col-span-5 flex flex-col gap-gutter">
+<div class="h-1/2 glass-card rounded-3xl overflow-hidden relative group">
+<div class="absolute inset-0 bg-gradient-to-t from-background to-transparent opacity-60 z-10"></div>
+<div class="absolute inset-0 bg-cover bg-center" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAfOoUKGBNfTKK3xZKRRCjoVwMAocw89FQJLj4KHp01f_KMUMr9277DLVuP3N5m7N52sh6LOc4Btz3zB-MQumxVQWnj-4L5-NiyG4TtqJ6yt8_nUZ5mmdHeB2djFni49KST_BFqQujMJevINoIEjZnctCodfZKWx2r-QvMNuoOKM_6oEn0u2ijTNXkAOREs0mUBWI2HcRYxEzHmz4IKBpuWjHsWM7N4rT88kT3t2T6LLTAO-ELGHwOUG54rW6xfiN_m0v5BHn8m96tf')"></div>
+<div class="absolute bottom-6 left-6 z-20">
+<h4 class="font-body-md text-body-md font-bold text-primary">Intelligent UI</h4>
+</div>
+</div>
+<div class="h-1/2 glass-card rounded-3xl overflow-hidden relative group">
+<div class="absolute inset-0 bg-gradient-to-t from-background to-transparent opacity-60 z-10"></div>
+<div class="absolute inset-0 bg-cover bg-center" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCE8SrZf94D60nyHcOUUpwOjiTdYTb2hIZvftUcxT5k-KmJy6E7HkSasXryxblI6dEQ0LsrJeosf8t2jF1kPzfNgAEL0654SzMeZP48itIlvegVMiNYJTiYikbAE43VtVJ7DQZH0dLlXflKaUlGzp6Z70CHYLsPaGk0sCSI8FdWG7_scI5SkzaM_1o_VJHq6Cp0y5uNsV1VXzSnR98p59FRhYZs1zCRV_2kjMwGBCqIRgL1qAEOZ-vZ5SMk3fT-EYmszcIS7vqrPNSv')"></div>
+<div class="absolute bottom-6 left-6 z-20">
+<h4 class="font-body-md text-body-md font-bold text-primary">Velocity Redefined</h4>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Dynamic Stats Grid -->
+<section class="py-24 bg-surface-container-lowest">
+<div class="px-margin-desktop max-w-container-max mx-auto grid grid-cols-2 lg:grid-cols-4 gap-gutter">
+<div class="flex flex-col items-center text-center p-8 border-r border-outline-variant/10">
+<span class="font-display-lg text-display-lg text-primary-container mb-2">1,200</span>
+<span class="font-label-sm text-label-sm uppercase tracking-widest text-on-surface-variant">Horsepower</span>
+</div>
+<div class="flex flex-col items-center text-center p-8 border-r border-outline-variant/10">
+<span class="font-display-lg text-display-lg text-primary-container mb-2">15<span class="text-body-md uppercase">min</span></span>
+<span class="font-label-sm text-label-sm uppercase tracking-widest text-on-surface-variant">Charge Time</span>
+</div>
+<div class="flex flex-col items-center text-center p-8 border-r border-outline-variant/10">
+<span class="font-display-lg text-display-lg text-primary-container mb-2">0.19</span>
+<span class="font-label-sm text-label-sm uppercase tracking-widest text-on-surface-variant">Drag Coeff.</span>
+</div>
+<div class="flex flex-col items-center text-center p-8">
+<span class="font-display-lg text-display-lg text-primary-container mb-2">AWD</span>
+<span class="font-label-sm text-label-sm uppercase tracking-widest text-on-surface-variant">Torque Vectoring</span>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="bg-surface-container-lowest dark:bg-surface-container-lowest w-full py-12 border-t border-outline-variant/20">
+<div class="flex flex-col md:flex-row justify-between items-center gap-gutter px-margin-desktop max-w-container-max mx-auto">
+<div class="flex flex-col gap-2">
+<div class="flex items-center gap-3">
+<div class="w-6 h-6 text-primary-container">
+<svg class="w-full h-full animate-spin-slow" viewbox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+<circle cx="50" cy="50" fill="none" r="45" stroke="currentColor" stroke-width="8"></circle>
+<circle cx="50" cy="50" fill="currentColor" r="10"></circle>
+<path d="M50 5 L50 95 M5 50 L95 50 M18 18 L82 82 M18 82 L82 18" stroke="currentColor" stroke-linecap="round" stroke-width="4"></path>
+</svg>
+</div>
+<span class="font-headline-lg text-headline-lg font-bold text-on-surface">VOLT</span>
+</div>
+<p class="font-label-sm text-label-sm text-on-tertiary-container">© 2024 VOLT Electric Performance. All rights reserved.</p>
+</div>
+<div class="flex gap-8">
+<a class="font-label-sm text-label-sm text-on-tertiary-container hover:text-primary transition-opacity" href="#">Privacy Policy</a>
+<a class="font-label-sm text-label-sm text-on-tertiary-container hover:text-primary transition-opacity" href="#">Terms of Service</a>
+<a class="font-label-sm text-label-sm text-on-tertiary-container hover:text-primary transition-opacity" href="#">Investors</a>
+<a class="font-label-sm text-label-sm text-on-tertiary-container hover:text-primary transition-opacity" href="#">Press Kit</a>
+</div>
+<div class="flex gap-4">
+<div class="w-10 h-10 rounded-full border border-outline-variant flex items-center justify-center hover:opacity-80 transition-opacity cursor-pointer">
+<span class="material-symbols-outlined text-body-md">share</span>
+</div>
+<div class="w-10 h-10 rounded-full border border-outline-variant flex items-center justify-center hover:opacity-80 transition-opacity cursor-pointer">
+<span class="material-symbols-outlined text-body-md">language</span>
+</div>
+</div>
+</div>
+</footer>
+<script>
+    // Constants and DOM Elements
+    const cursor = document.getElementById('cursor');
+    const transitionOverlay = document.getElementById('page-transition');
+    const logoContainer = document.getElementById('transition-logo-container');
+    const logoWrapper = document.getElementById('logo-wrapper');
+    const headerTarget = document.getElementById('header-logo-target');
+    const loadingCounter = document.getElementById('loading-counter');
+    const loadingText = document.getElementById('loading-text');
+
+    // State
+    let isTransitioning = false;
+
+    // Initialize Logo Position
+    function updateLogoPosition() {
+        if (!isTransitioning) {
+            const rect = headerTarget.getBoundingClientRect();
+            logoContainer.style.top = `${rect.top}px`;
+            logoContainer.style.left = `${rect.left}px`;
+            logoContainer.style.width = `${rect.width}px`;
+            logoContainer.style.height = `${rect.height}px`;
+            logoWrapper.classList.add('animate-spin-slow');
+            logoWrapper.classList.remove('animate-spin-fast');
+        }
+    }
+
+    window.addEventListener('load', updateLogoPosition);
+    window.addEventListener('resize', updateLogoPosition);
+
+    // Page Transition System
+    function triggerTransition(callback) {
+        if (isTransitioning) return;
+        isTransitioning = true;
+
+        // 1. Show Overlay
+        transitionOverlay.style.display = 'flex';
+        setTimeout(() => transitionOverlay.style.opacity = '1', 10);
+
+        // 2. Animate Logo to Center
+        logoWrapper.classList.remove('animate-spin-slow');
+        logoWrapper.classList.add('animate-spin-fast');
+        
+        logoContainer.style.top = '50%';
+        logoContainer.style.left = '50%';
+        logoContainer.style.width = '120px';
+        logoContainer.style.height = '120px';
+        logoContainer.style.transform = 'translate(-50%, -50%)';
+
+        // 3. Show Loading Text/Counter
+        setTimeout(() => {
+            loadingText.style.opacity = '1';
+            loadingCounter.style.opacity = '1';
+            animateCounter(0, 100, 1500);
+        }, 300);
+
+        // 4. Simulate Load Completion
+        setTimeout(() => {
+            if (callback) {
+                callback();
+            } else {
+                // Hide loading text
+                loadingText.style.opacity = '0';
+                loadingCounter.style.opacity = '0';
+                
+                // Move back to header
+                setTimeout(() => {
+                    isTransitioning = false;
+                    logoContainer.style.transform = 'translate(0, 0)';
+                    updateLogoPosition();
+                    
+                    // Fade out overlay
+                    transitionOverlay.style.opacity = '0';
+                    setTimeout(() => {
+                        transitionOverlay.style.display = 'none';
+                    }, 500);
+                }, 500);
+            }
+        }, 2200);
+    }
+
+    function animateCounter(start, end, duration) {
+        let current = start;
+        const range = end - start;
+        const startTime = performance.now();
+
+        function update(currentTime) {
+            const elapsed = currentTime - startTime;
+            const progress = Math.min(elapsed / duration, 1);
+            current = Math.floor(start + range * progress);
+            loadingCounter.innerText = `${current}%`;
+
+            if (progress < 1) {
+                requestAnimationFrame(update);
+            }
+        }
+        requestAnimationFrame(update);
+    }
+
+    // Attach Click Events to Navigation
+    document.querySelectorAll('.nav-trigger').forEach(trigger => {
+        trigger.addEventListener('click', (e) => {
+            e.preventDefault();
+            const targetUrl = trigger.getAttribute('href');
+            if (targetUrl && targetUrl !== '#') {
+                triggerTransition(() => {
+                    window.location.href = targetUrl;
+                });
+            }
+        });
+    });
+
+    // Custom Cursor Logic
+    document.addEventListener('mousemove', (e) => {
+        cursor.style.left = e.clientX + 'px';
+        cursor.style.top = e.clientY + 'px';
+    });
+
+    document.querySelectorAll('button, a, .nav-trigger').forEach(el => {
+        el.addEventListener('mouseenter', () => {
+            cursor.style.transform = 'translate(-50%, -50%) scale(1.5)';
+            cursor.style.backgroundColor = 'rgba(0, 242, 255, 0.1)';
+        });
+        el.addEventListener('mouseleave', () => {
+            cursor.style.transform = 'translate(-50%, -50%) scale(1)';
+            cursor.style.backgroundColor = 'transparent';
+        });
+    });
+
+    // Interactive Text Effect
+    const heroTitle = document.getElementById('hero-title');
+    heroTitle.addEventListener('mousemove', (e) => {
+        const rect = heroTitle.getBoundingClientRect();
+        const x = e.clientX - rect.left;
+        const y = e.clientY - rect.top;
+        heroTitle.style.backgroundImage = `radial-gradient(circle at ${x}px ${y}px, #00f2ff, #e1fdff)`;
+    });
+
+    // Reveal on Scroll
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('opacity-100', 'translate-y-0');
+                entry.target.classList.remove('opacity-0', 'translate-y-10');
+            }
+        });
+    }, { threshold: 0.1 });
+
+    document.querySelectorAll('section > div').forEach(el => {
+        el.classList.add('transition-all', 'duration-1000', 'opacity-0', 'translate-y-10');
+        observer.observe(el);
+    });
+</script>
+</body></html>

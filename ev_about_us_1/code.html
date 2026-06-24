@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>About Us | VOLT EV</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;700;800&amp;family=Hanken+Grotesk:wght@400;600&amp;family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-tertiary-container": "#516177",
+                    "secondary-container": "#454950",
+                    "outline-variant": "#3a494b",
+                    "surface-bright": "#333b3b",
+                    "on-surface-variant": "#b9cacb",
+                    "inverse-primary": "#00696f",
+                    "on-background": "#dce4e4",
+                    "surface-container": "#192122",
+                    "on-error": "#690005",
+                    "on-primary-fixed-variant": "#004f54",
+                    "on-secondary-fixed": "#181c22",
+                    "surface-tint": "#00dbe7",
+                    "tertiary-fixed-dim": "#b7c8e1",
+                    "primary-fixed": "#74f5ff",
+                    "on-surface": "#dce4e4",
+                    "on-error-container": "#ffdad6",
+                    "error": "#ffb4ab",
+                    "primary": "#e1fdff",
+                    "background": "#0d1515",
+                    "inverse-on-surface": "#2a3232",
+                    "secondary-fixed-dim": "#c3c6cf",
+                    "on-secondary-fixed-variant": "#43474e",
+                    "on-primary-container": "#006a71",
+                    "primary-fixed-dim": "#00dbe7",
+                    "error-container": "#93000a",
+                    "surface-container-high": "#232b2c",
+                    "on-tertiary": "#213145",
+                    "primary-container": "#00f2ff",
+                    "tertiary-fixed": "#d3e4fe",
+                    "surface-container-low": "#151d1e",
+                    "surface-container-highest": "#2e3637",
+                    "secondary-fixed": "#dfe2eb",
+                    "on-primary-fixed": "#002022",
+                    "surface-dim": "#0d1515",
+                    "tertiary-container": "#ccdcf6",
+                    "surface": "#0d1515",
+                    "on-tertiary-fixed": "#0b1c30",
+                    "on-secondary-container": "#b5b8c1",
+                    "outline": "#849495",
+                    "inverse-surface": "#dce4e4",
+                    "tertiary": "#f5f7ff",
+                    "surface-container-lowest": "#080f10",
+                    "on-primary": "#00363a",
+                    "on-secondary": "#2d3137",
+                    "on-tertiary-fixed-variant": "#38485d",
+                    "surface-variant": "#2e3637",
+                    "secondary": "#c3c6cf"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "unit": "8px",
+                    "container-max": "1440px",
+                    "margin-mobile": "20px",
+                    "margin-desktop": "64px",
+                    "gutter": "24px"
+            },
+            "fontFamily": {
+                    "headline-lg-mobile": ["Sora"],
+                    "body-md": ["Hanken Grotesk"],
+                    "label-sm": ["JetBrains Mono"],
+                    "headline-lg": ["Sora"],
+                    "display-lg": ["Sora"]
+            },
+            "fontSize": {
+                    "headline-lg-mobile": ["28px", {"lineHeight": "1.2", "fontWeight": "700"}],
+                    "body-md": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                    "label-sm": ["12px", {"lineHeight": "1.0", "letterSpacing": "0.1em", "fontWeight": "500"}],
+                    "headline-lg": ["32px", {"lineHeight": "1.2", "fontWeight": "700"}],
+                    "display-lg": ["48px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "800"}]
+            }
+          }
+        }
+      }
+    </script>
+<style>
+        .glass-card {
+            background: rgba(13, 21, 21, 0.6);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .glass-card:hover {
+            border-color: rgba(0, 242, 255, 0.3);
+            box-shadow: 0 0 40px rgba(0, 242, 255, 0.1);
+        }
+        .animate-spin-slow {
+            animation: spin 8s linear infinite;
+        }
+        @keyframes spin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        .text-glow {
+            text-shadow: 0 0 15px rgba(0, 242, 255, 0.5);
+        }
+        .mask-gradient {
+            mask-image: linear-gradient(to bottom, black 50%, transparent 100%);
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body-md min-h-screen selection:bg-primary-container selection:text-on-primary-container">
+<!-- Background Shader -->
+<!-- STITCH_SHADER_START:ANIMATION_3 class="fixed inset-0 w-full h-full -z-10 opacity-40" -->
+<div class="fixed inset-0 w-full h-full -z-10 opacity-40" style="display:block;">
+<canvas id="shader-canvas-ANIMATION_3" style="display:block;width:100%;height:100%"></canvas>
+<script>
+(function() {
+  const canvas = document.getElementById('shader-canvas-ANIMATION_3');
+
+  // Sync the WebGL drawing-buffer size with the CSS-driven layout size.
+  // This fires on initial layout and whenever the element is resized.
+  function syncSize() {
+    const w = canvas.clientWidth  || 1280;
+    const h = canvas.clientHeight || 720;
+    if (canvas.width !== w || canvas.height !== h) {
+      canvas.width  = w;
+      canvas.height = h;
+    }
+  }
+  if (typeof ResizeObserver !== 'undefined') {
+    new ResizeObserver(syncSize).observe(canvas);
+  }
+  syncSize();
+
+  const gl = canvas.getContext('webgl') || canvas.getContext('experimental-webgl');
+  if (!gl) return;
+  const vs = `attribute vec2 a_position;
+varying vec2 v_texCoord;
+void main() {
+  v_texCoord = a_position * 0.5 + 0.5;
+  gl_Position = vec4(a_position, 0.0, 1.0);
+}`;
+  const fs = `precision highp float;
+varying vec2 v_texCoord;
+uniform float u_time;
+uniform vec2 u_resolution;
+uniform vec2 u_mouse;
+
+void main() {
+    vec2 uv = v_texCoord;
+    vec2 mouse = u_mouse / u_resolution;
+    
+    // Background glow
+    vec3 color = vec3(0.02, 0.05, 0.08); 
+    
+    // Cursor following light
+    float d = length(uv - mouse);
+    float glow = 0.05 / (d + 0.5);
+    color += vec3(0.0, 0.95, 1.0) * glow * 0.3;
+    
+    // Particle simulation
+    for(float i=1.0; i<15.0; i++) {
+        vec2 pos = vec2(
+            fract(sin(i * 12.34) * 456.78 + u_time * 0.05),
+            fract(cos(i * 56.78) * 123.45 + u_time * 0.08)
+        );
+        float p_dist = length(uv - pos);
+        float p_size = 0.001 + sin(u_time + i) * 0.0005;
+        color += vec3(0.0, 0.8, 1.0) * (p_size / (p_dist + 0.005));
+    }
+    
+    gl_FragColor = vec4(color, 1.0);
+}`;
+  function cs(type, src) {
+    const s = gl.createShader(type);
+    gl.shaderSource(s, src);
+    gl.compileShader(s);
+    return s;
+  }
+  const prog = gl.createProgram();
+  gl.attachShader(prog, cs(gl.VERTEX_SHADER, vs));
+  gl.attachShader(prog, cs(gl.FRAGMENT_SHADER, fs));
+  gl.linkProgram(prog);
+  gl.useProgram(prog);
+  const buf = gl.createBuffer();
+  gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1, 1,-1, -1,1, 1,1]), gl.STATIC_DRAW);
+  const pos = gl.getAttribLocation(prog, 'a_position');
+  gl.enableVertexAttribArray(pos);
+  gl.vertexAttribPointer(pos, 2, gl.FLOAT, false, 0, 0);
+  const uTime = gl.getUniformLocation(prog, 'u_time');
+  const uRes = gl.getUniformLocation(prog, 'u_resolution');
+  const uMouse = gl.getUniformLocation(prog, 'u_mouse');
+
+  // u_mouse is in pixel coordinates matching u_resolution (ShaderToy convention).
+  // Shaders that need normalized coords should use: u_mouse / u_resolution.
+  let mouse = { x: canvas.width / 2, y: canvas.height / 2 };
+  window.addEventListener('mousemove', (event) => {
+    const rect = canvas.getBoundingClientRect();
+    if (rect.width && rect.height) {
+      const nx = (event.clientX - rect.left) / rect.width;
+      const ny = 1.0 - (event.clientY - rect.top) / rect.height;
+      mouse.x = nx * canvas.width;
+      mouse.y = ny * canvas.height;
+    }
+  });
+
+  function render(t) {
+    if (typeof ResizeObserver === 'undefined') syncSize();
+    gl.viewport(0, 0, canvas.width, canvas.height);
+    if (uTime) gl.uniform1f(uTime, t * 0.001);
+    if (uRes) gl.uniform2f(uRes, canvas.width, canvas.height);
+    if (uMouse) gl.uniform2f(uMouse, mouse.x, mouse.y);
+    gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+    requestAnimationFrame(render);
+  }
+  render(0);
+})();
+</script>
+</div>
+<!-- STITCH_SHADER_END:ANIMATION_3 -->
+<!-- Top Navigation Bar -->
+<nav class="fixed top-0 left-0 w-full z-50 bg-background/60 backdrop-blur-xl border-b border-outline-variant/10 shadow-[0_0_20px_rgba(0,242,255,0.1)]">
+<div class="flex justify-between items-center h-20 px-margin-desktop max-w-container-max mx-auto">
+<a href="../lumina_ev_home/code.html" class="flex items-center gap-4 group cursor-pointer">
+<div class="w-10 h-10 flex items-center justify-center">
+<!-- STITCH_SVG_START:ANIMATION_1 class="w-full h-full text-primary-container animate-spin-slow" --><div class="w-full h-full text-primary-container animate-spin-slow" id="animated-svg-ANIMATION_1" style="display:block;"><svg viewbox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+<circle cx="50" cy="50" fill="none" r="45" stroke="currentColor" stroke-width="8"></circle>
+<circle cx="50" cy="50" fill="currentColor" r="10"></circle>
+<path d="M50 5 L50 95 M5 50 L95 50 M18 18 L82 82 M18 82 L82 18" stroke="currentColor" stroke-linecap="round" stroke-width="4"></path>
+<circle cx="50" cy="50" fill="none" r="35" stroke="currentColor" stroke-dasharray="4 4" stroke-width="2"></circle>
+</svg></div><!-- STITCH_SVG_END:ANIMATION_1 -->
+</div>
+<span class="font-headline-lg text-headline-lg font-black text-primary-container tracking-tighter">VOLT EV</span>
+</a>
+<div class="hidden md:flex items-center gap-8">
+<a class="font-body-md text-body-md uppercase tracking-widest text-on-surface-variant hover:text-primary transition-colors" href="../lumina_ev_home/code.html">Home</a>
+<a class="font-body-md text-body-md uppercase tracking-widest text-on-surface-variant hover:text-primary transition-colors" href="../lumina_ev_product_detail_1/code.html">Product</a>
+<a class="font-body-md text-body-md uppercase tracking-widest text-on-surface-variant hover:text-primary transition-colors" href="../lumina_ev_our_projects_1/code.html">Projects</a>
+<a class="font-body-md text-body-md uppercase tracking-widest text-on-surface-variant hover:text-primary transition-colors" href="../lumina_ev_join_the_future/code.html">Blogs</a>
+<a class="font-body-md text-body-md uppercase tracking-widest text-primary font-bold border-b-2 border-primary-container pb-1" href="./code.html">About Us</a>
+<a class="font-body-md text-body-md uppercase tracking-widest text-on-surface-variant hover:text-primary transition-colors" href="../lumina_ev_contact_us_1/code.html">Contact</a>
+</div>
+<a class="bg-primary-container text-on-primary-container px-6 py-2 rounded-full font-label-sm text-label-sm uppercase font-bold hover:scale-105 active:scale-95 transition-all shadow-[0_0_15px_rgba(0,242,255,0.3)] flex items-center justify-center" href="../lumina_ev_contact_us_1/code.html">
+                Test Drive
+            </a>
+</div>
+</nav>
+<main class="pt-32 pb-24">
+<!-- Hero Section -->
+<section class="max-w-container-max mx-auto px-margin-desktop mb-24">
+<div class="grid lg:grid-cols-2 gap-gutter items-center">
+<div class="space-y-6">
+<h1 class="font-display-lg text-display-lg text-primary text-glow">Engineering the Future of Sustainable Performance.</h1>
+<p class="text-on-surface-variant max-w-xl text-body-md">
+                        VOLT EV isn't just building cars; we're architecting a high-fidelity ecosystem where silicon meets asphalt. Our mission is to eliminate the compromise between environmental responsibility and raw, uncompromising speed.
+                    </p>
+<div class="flex gap-4 pt-4">
+<div class="glass-card p-4 rounded-xl flex items-center gap-3">
+<span class="material-symbols-outlined text-primary-container" style="font-variation-settings: 'FILL' 1;">electric_bolt</span>
+<div>
+<p class="text-label-sm font-bold text-primary">0-100 KM/H</p>
+<p class="text-headline-lg font-black text-on-surface leading-tight">2.1s</p>
+</div>
+</div>
+<div class="glass-card p-4 rounded-xl flex items-center gap-3">
+<span class="material-symbols-outlined text-primary-container" style="font-variation-settings: 'FILL' 1;">battery_charging_full</span>
+<div>
+<p class="text-label-sm font-bold text-primary">RANGE</p>
+<p class="text-headline-lg font-black text-on-surface leading-tight">840km</p>
+</div>
+</div>
+</div>
+</div>
+<div class="relative h-[500px] rounded-3xl overflow-hidden glass-card">
+<img class="w-full h-full object-cover opacity-80" data-alt="A futuristic, sleek electric supercar in a minimalist dark hangar with cyan light strips reflecting on its polished deep midnight blue metallic paint. High-key volumetric lighting and misty atmosphere create a high-performance luxury automotive aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB6Gs67bXgGAJuh3QatJLZtEyrwAxzqACZmaXjMai6HEHt-KasJtzWRpNZwg8zD7CEjgDr0ktJL8iVECKqkeS6UFcKptV3HX1CQwrWdSAcoCzC4lJWS9jqKkQjvUdb9i1cVZ04vhbbnwL4Qy9hQdTxghcQawuhB2EFdKrMsG_nswDQFDbUsFqq6dKoOYuo9q8yYInkB9myEHPqc5wxwtNG-hXSDmk397tOYTsVzVUdc8rfsDTrCDX87RQX6pX4fIREHQGWPf6M3b5mt"/>
+<div class="absolute inset-0 bg-gradient-to-t from-background via-transparent to-transparent"></div>
+</div>
+</div>
+</section>
+<!-- Charging Network Section -->
+<section class="max-w-container-max mx-auto px-margin-desktop mb-24">
+<div class="flex flex-col md:flex-row justify-between items-end mb-12 gap-6">
+<div>
+<h2 class="font-headline-lg text-headline-lg text-primary mb-2">Global Supercharge Network</h2>
+<p class="text-on-surface-variant">Real-time telemetry from our hyper-velocity charging hubs.</p>
+</div>
+<div class="flex gap-2">
+<span class="bg-surface-container-high px-3 py-1 rounded-full text-label-sm text-primary flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-primary-container animate-pulse"></span>
+                        LIVE NETWORK STATUS
+                    </span>
+</div>
+</div>
+<div class="flex flex-wrap gap-gutter">
+<!-- Station 1 -->
+<div class="glass-card p-6 rounded-2xl flex-1 min-w-[300px] group">
+<div class="flex justify-between items-start mb-6">
+<div class="w-12 h-12 rounded-xl bg-primary-container/10 flex items-center justify-center">
+<span class="material-symbols-outlined text-primary-container">location_on</span>
+</div>
+<div class="text-right">
+<p class="text-label-sm text-on-surface-variant">STATION ID</p>
+<p class="font-label-sm text-primary">VLT-SHN-001</p>
+</div>
+</div>
+<h3 class="font-headline-lg text-2xl text-on-surface mb-1">Shenzhen Central</h3>
+<p class="text-label-sm text-on-surface-variant mb-6 uppercase tracking-widest">A-Grade Performance Hub</p>
+<div class="space-y-4">
+<div class="flex justify-between items-center text-label-sm">
+<span class="text-on-surface-variant">SPEED</span>
+<span class="text-primary font-bold">350 kW</span>
+</div>
+<div class="w-full h-1 bg-surface-container-high rounded-full overflow-hidden">
+<div class="h-full bg-primary-container w-[95%]"></div>
+</div>
+<div class="flex justify-between items-center text-label-sm">
+<span class="text-on-surface-variant">AVAILABILITY</span>
+<span class="text-on-surface">12 / 14 BAYS</span>
+</div>
+</div>
+</div>
+<!-- Station 2 -->
+<div class="glass-card p-6 rounded-2xl flex-1 min-w-[300px] border-primary-container/20">
+<div class="flex justify-between items-start mb-6">
+<div class="w-12 h-12 rounded-xl bg-primary-container/10 flex items-center justify-center">
+<span class="material-symbols-outlined text-primary-container">location_on</span>
+</div>
+<div class="text-right">
+<p class="text-label-sm text-on-surface-variant">STATION ID</p>
+<p class="font-label-sm text-primary">VLT-BER-042</p>
+</div>
+</div>
+<h3 class="font-headline-lg text-2xl text-on-surface mb-1">Berlin Mitte</h3>
+<p class="text-label-sm text-on-surface-variant mb-6 uppercase tracking-widest">Ultra-Rapid Urban Hub</p>
+<div class="space-y-4">
+<div class="flex justify-between items-center text-label-sm">
+<span class="text-on-surface-variant">SPEED</span>
+<span class="text-primary font-bold">400 kW</span>
+</div>
+<div class="w-full h-1 bg-surface-container-high rounded-full overflow-hidden">
+<div class="h-full bg-primary-container w-[100%] shadow-[0_0_10px_rgba(0,242,255,0.5)]"></div>
+</div>
+<div class="flex justify-between items-center text-label-sm">
+<span class="text-on-surface-variant">AVAILABILITY</span>
+<span class="text-on-surface">4 / 20 BAYS</span>
+</div>
+</div>
+</div>
+<!-- Station 3 -->
+<div class="glass-card p-6 rounded-2xl flex-1 min-w-[300px]">
+<div class="flex justify-between items-start mb-6">
+<div class="w-12 h-12 rounded-xl bg-primary-container/10 flex items-center justify-center">
+<span class="material-symbols-outlined text-primary-container">location_on</span>
+</div>
+<div class="text-right">
+<p class="text-label-sm text-on-surface-variant">STATION ID</p>
+<p class="font-label-sm text-primary">VLT-SF-089</p>
+</div>
+</div>
+<h3 class="font-headline-lg text-2xl text-on-surface mb-1">San Francisco</h3>
+<p class="text-label-sm text-on-surface-variant mb-6 uppercase tracking-widest">Coastal Grid Node</p>
+<div class="space-y-4">
+<div class="flex justify-between items-center text-label-sm">
+<span class="text-on-surface-variant">SPEED</span>
+<span class="text-primary font-bold">250 kW</span>
+</div>
+<div class="w-full h-1 bg-surface-container-high rounded-full overflow-hidden">
+<div class="h-full bg-primary-container w-[60%]"></div>
+</div>
+<div class="flex justify-between items-center text-label-sm">
+<span class="text-on-surface-variant">AVAILABILITY</span>
+<span class="text-on-surface">18 / 18 BAYS</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Values Section (Bento Grid) -->
+<section class="max-w-container-max mx-auto px-margin-desktop">
+<div class="grid grid-cols-1 md:grid-cols-3 grid-rows-2 gap-gutter h-auto md:h-[600px]">
+<div class="glass-card md:col-span-2 p-10 rounded-3xl flex flex-col justify-end relative overflow-hidden group">
+<img class="absolute inset-0 w-full h-full object-cover opacity-20 group-hover:scale-105 transition-transform duration-700" data-alt="Microscopic detail of high-grade carbon fiber weaving with glowing cyan electrical circuits embedded within the fibers. Macro photography, shallow depth of field, futuristic tech aesthetic with cold lighting and deep shadows." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCUvY3GYNmjvECybN9W0EFDJX73VgpgVhglo_JdWhwlklG7qn4kY1kXEGYXA-6kr3-DUK8KUpvK1OVmZUrL2LuJ2Fur_KvS039UbLoD5_eJgGvCts5KBbseRIrtB69l-u-NWkpUqcQ0LnE8IbNURFPfliOY4P3hjSUN9h8aAS49_ZCqv0q1SzFLBGAY2GPFwuVlVaeoYLKRlSLpFYrvJqNuGLRe84RlkAJp7K5G4ymxaNiFFkMBtlHJq9uQumMsNJ3e_qPo9Rleaihm"/>
+<div class="relative z-10">
+<h4 class="text-label-sm font-bold text-primary mb-4">MATERIAL SCIENCE</h4>
+<h2 class="font-headline-lg text-4xl text-on-surface mb-4">Precision Engineering</h2>
+<p class="text-on-surface-variant max-w-lg">We utilize aerospace-grade carbon composites and regenerative solid-state batteries to define the next generation of kinetic energy.</p>
+</div>
+</div>
+<div class="glass-card p-10 rounded-3xl flex flex-col items-center justify-center text-center bg-primary-container/5">
+<span class="material-symbols-outlined text-6xl text-primary-container mb-6" style="font-variation-settings: 'wght' 200;">eco</span>
+<h2 class="font-headline-lg text-2xl text-on-surface mb-2">Zero Impact</h2>
+<p class="text-label-sm text-on-surface-variant">100% Recyclable Battery Lifecycle</p>
+</div>
+<div class="glass-card p-10 rounded-3xl flex flex-col justify-between">
+<div class="w-12 h-12 rounded-full border border-primary-container/30 flex items-center justify-center">
+<span class="material-symbols-outlined text-primary-container">shield</span>
+</div>
+<div>
+<h2 class="font-headline-lg text-2xl text-on-surface mb-2">Intelligent Safety</h2>
+<p class="text-body-md text-on-surface-variant">Lidar-based collision avoidance with millisecond response latency.</p>
+</div>
+</div>
+<div class="glass-card md:col-span-2 p-10 rounded-3xl flex items-center gap-10">
+<div class="flex-1">
+<h4 class="text-label-sm font-bold text-primary mb-2">GLOBAL FOOTPRINT</h4>
+<h2 class="font-headline-lg text-3xl text-on-surface">Our locations span across 4 continents and 24 countries.</h2>
+</div>
+<div class="hidden md:block w-48 h-48 rounded-full border-2 border-dashed border-primary-container/20 flex items-center justify-center p-4">
+<div class="w-full h-full rounded-full bg-primary-container/10 flex items-center justify-center animate-pulse">
+<span class="material-symbols-outlined text-4xl text-primary-container">public</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="bg-surface-container-lowest py-12 border-t border-outline-variant/20">
+<div class="max-w-container-max mx-auto px-margin-desktop flex flex-col md:flex-row justify-between items-center gap-gutter">
+<div class="flex flex-col items-center md:items-start gap-4">
+<span class="font-headline-lg text-headline-lg font-bold text-on-surface">VOLT EV</span>
+<p class="font-label-sm text-label-sm text-on-tertiary-container">© 2024 VOLT Electric Performance. All rights reserved.</p>
+</div>
+<div class="flex flex-wrap justify-center gap-8">
+<a class="font-label-sm text-label-sm text-on-tertiary-container hover:text-primary transition-opacity" href="#">Privacy Policy</a>
+<a class="font-label-sm text-label-sm text-on-tertiary-container hover:text-primary transition-opacity" href="#">Terms of Service</a>
+<a class="font-label-sm text-label-sm text-on-tertiary-container hover:text-primary transition-opacity" href="#">Investors</a>
+<a class="font-label-sm text-label-sm text-on-tertiary-container hover:text-primary transition-opacity" href="#">Press Kit</a>
+</div>
+<div class="flex gap-4">
+<button class="w-10 h-10 rounded-full border border-outline-variant/30 flex items-center justify-center hover:bg-primary-container/10 transition-all focus:ring-2 ring-primary-container">
+<span class="material-symbols-outlined text-on-surface text-lg">language</span>
+</button>
+<button class="w-10 h-10 rounded-full border border-outline-variant/30 flex items-center justify-center hover:bg-primary-container/10 transition-all focus:ring-2 ring-primary-container">
+<span class="material-symbols-outlined text-on-surface text-lg">share</span>
+</button>
+</div>
+</div>
+</footer>
+<script>
+        // Micro-interactions for hover effects on cards
+        document.querySelectorAll('.glass-card').forEach(card => {
+            card.addEventListener('mousemove', (e) => {
+                const rect = card.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+                card.style.setProperty('--mouse-x', `${x}px`);
+                card.style.setProperty('--mouse-y', `${y}px`);
+            });
+        });
+    </script>
+</body></html>

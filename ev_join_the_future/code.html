@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>VOLT EV | Identity Setup</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;700;800&amp;family=Hanken+Grotesk:wght@400;500;700&amp;family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        @keyframes scanline {
+            0% { transform: translateY(-100%); }
+            100% { transform: translateY(100%); }
+        }
+        .scanline-effect {
+            position: relative;
+            overflow: hidden;
+        }
+        .scanline-effect::after {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 20px;
+            background: linear-gradient(to bottom, transparent, rgba(0, 242, 255, 0.05), transparent);
+            animation: scanline 8s linear infinite;
+            pointer-events: none;
+        }
+        .glass-panel {
+            background: rgba(13, 21, 21, 0.6);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .glow-border:focus-within {
+            border-color: #00f2ff;
+            box-shadow: 0 0 15px rgba(0, 242, 255, 0.3);
+        }
+        .step-active {
+            color: #00f2ff;
+            text-shadow: 0 0 10px rgba(0, 242, 255, 0.5);
+        }
+        .transition-overlay {
+            transition: transform 0.8s cubic-bezier(0.87, 0, 0.13, 1);
+        }
+        .animate-spin-slow {
+            animation: spin 8s linear infinite;
+        }
+        @keyframes spin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-tertiary-container": "#516177",
+                        "secondary-container": "#454950",
+                        "outline-variant": "#3a494b",
+                        "surface-bright": "#333b3b",
+                        "on-surface-variant": "#b9cacb",
+                        "inverse-primary": "#00696f",
+                        "on-background": "#dce4e4",
+                        "surface-container": "#192122",
+                        "on-error": "#690005",
+                        "on-primary-fixed-variant": "#004f54",
+                        "on-secondary-fixed": "#181c22",
+                        "surface-tint": "#00dbe7",
+                        "tertiary-fixed-dim": "#b7c8e1",
+                        "primary-fixed": "#74f5ff",
+                        "on-surface": "#dce4e4",
+                        "on-error-container": "#ffdad6",
+                        "error": "#ffb4ab",
+                        "primary": "#e1fdff",
+                        "background": "#0d1515",
+                        "inverse-on-surface": "#2a3232",
+                        "secondary-fixed-dim": "#c3c6cf",
+                        "on-secondary-fixed-variant": "#43474e",
+                        "on-primary-container": "#006a71",
+                        "primary-fixed-dim": "#00dbe7",
+                        "error-container": "#93000a",
+                        "surface-container-high": "#232b2c",
+                        "on-tertiary": "#213145",
+                        "primary-container": "#00f2ff",
+                        "tertiary-fixed": "#d3e4fe",
+                        "surface-container-low": "#151d1e",
+                        "surface-container-highest": "#2e3637",
+                        "secondary-fixed": "#dfe2eb",
+                        "on-primary-fixed": "#002022",
+                        "surface-dim": "#0d1515",
+                        "tertiary-container": "#ccdcf6",
+                        "surface": "#0d1515",
+                        "on-tertiary-fixed": "#0b1c30",
+                        "on-secondary-container": "#b5b8c1",
+                        "outline": "#849495",
+                        "inverse-surface": "#dce4e4",
+                        "tertiary": "#f5f7ff",
+                        "surface-container-lowest": "#080f10",
+                        "on-primary": "#00363a",
+                        "on-secondary": "#2d3137",
+                        "on-tertiary-fixed-variant": "#38485d",
+                        "surface-variant": "#2e3637",
+                        "secondary": "#c3c6cf"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "unit": "8px",
+                        "container-max": "1440px",
+                        "margin-mobile": "20px",
+                        "margin-desktop": "64px",
+                        "gutter": "24px"
+                    },
+                    "fontFamily": {
+                        "headline-lg-mobile": ["Sora"],
+                        "body-md": ["Hanken Grotesk"],
+                        "label-sm": ["JetBrains Mono"],
+                        "headline-lg": ["Sora"],
+                        "display-lg": ["Sora"]
+                    },
+                    "fontSize": {
+                        "headline-lg-mobile": ["28px", {"lineHeight": "1.2", "fontWeight": "700"}],
+                        "body-md": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                        "label-sm": ["12px", {"lineHeight": "1.0", "letterSpacing": "0.1em", "fontWeight": "500"}],
+                        "headline-lg": ["32px", {"lineHeight": "1.2", "fontWeight": "700"}],
+                        "display-lg": ["48px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "800"}]
+                    }
+                },
+            },
+        }
+    </script>
+</head>
+<body class="bg-background text-on-background font-body-md min-h-screen overflow-hidden selection:bg-primary-container selection:text-on-primary-container">
+<!-- Background Shader -->
+<!-- STITCH_SHADER_START:ANIMATION_3 class="fixed inset-0 w-full h-full opacity-40 mix-blend-screen pointer-events-none" -->
+<div class="fixed inset-0 w-full h-full opacity-40 mix-blend-screen pointer-events-none" style="display:block;">
+<canvas id="shader-canvas-ANIMATION_3" style="display:block;width:100%;height:100%"></canvas>
+<script>
+(function() {
+  const canvas = document.getElementById('shader-canvas-ANIMATION_3');
+
+  // Sync the WebGL drawing-buffer size with the CSS-driven layout size.
+  // This fires on initial layout and whenever the element is resized.
+  function syncSize() {
+    const w = canvas.clientWidth  || 1280;
+    const h = canvas.clientHeight || 720;
+    if (canvas.width !== w || canvas.height !== h) {
+      canvas.width  = w;
+      canvas.height = h;
+    }
+  }
+  if (typeof ResizeObserver !== 'undefined') {
+    new ResizeObserver(syncSize).observe(canvas);
+  }
+  syncSize();
+
+  const gl = canvas.getContext('webgl') || canvas.getContext('experimental-webgl');
+  if (!gl) return;
+  const vs = `attribute vec2 a_position;
+varying vec2 v_texCoord;
+void main() {
+  v_texCoord = a_position * 0.5 + 0.5;
+  gl_Position = vec4(a_position, 0.0, 1.0);
+}`;
+  const fs = `precision highp float;
+varying vec2 v_texCoord;
+uniform float u_time;
+uniform vec2 u_resolution;
+uniform vec2 u_mouse;
+
+void main() {
+    vec2 uv = v_texCoord;
+    vec2 mouse = u_mouse / u_resolution;
+    
+    // Background glow
+    vec3 color = vec3(0.02, 0.05, 0.08); 
+    
+    // Cursor following light
+    float d = length(uv - mouse);
+    float glow = 0.05 / (d + 0.5);
+    color += vec3(0.0, 0.95, 1.0) * glow * 0.3;
+    
+    // Particle simulation
+    for(float i=1.0; i<15.0; i++) {
+        vec2 pos = vec2(
+            fract(sin(i * 12.34) * 456.78 + u_time * 0.05),
+            fract(cos(i * 56.78) * 123.45 + u_time * 0.08)
+        );
+        float p_dist = length(uv - pos);
+        float p_size = 0.001 + sin(u_time + i) * 0.0005;
+        color += vec3(0.0, 0.8, 1.0) * (p_size / (p_dist + 0.005));
+    }
+    
+    gl_FragColor = vec4(color, 1.0);
+}`;
+  function cs(type, src) {
+    const s = gl.createShader(type);
+    gl.shaderSource(s, src);
+    gl.compileShader(s);
+    return s;
+  }
+  const prog = gl.createProgram();
+  gl.attachShader(prog, cs(gl.VERTEX_SHADER, vs));
+  gl.attachShader(prog, cs(gl.FRAGMENT_SHADER, fs));
+  gl.linkProgram(prog);
+  gl.useProgram(prog);
+  const buf = gl.createBuffer();
+  gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1, 1,-1, -1,1, 1,1]), gl.STATIC_DRAW);
+  const pos = gl.getAttribLocation(prog, 'a_position');
+  gl.enableVertexAttribArray(pos);
+  gl.vertexAttribPointer(pos, 2, gl.FLOAT, false, 0, 0);
+  const uTime = gl.getUniformLocation(prog, 'u_time');
+  const uRes = gl.getUniformLocation(prog, 'u_resolution');
+  const uMouse = gl.getUniformLocation(prog, 'u_mouse');
+
+  // u_mouse is in pixel coordinates matching u_resolution (ShaderToy convention).
+  // Shaders that need normalized coords should use: u_mouse / u_resolution.
+  let mouse = { x: canvas.width / 2, y: canvas.height / 2 };
+  window.addEventListener('mousemove', (event) => {
+    const rect = canvas.getBoundingClientRect();
+    if (rect.width && rect.height) {
+      const nx = (event.clientX - rect.left) / rect.width;
+      const ny = 1.0 - (event.clientY - rect.top) / rect.height;
+      mouse.x = nx * canvas.width;
+      mouse.y = ny * canvas.height;
+    }
+  });
+
+  function render(t) {
+    if (typeof ResizeObserver === 'undefined') syncSize();
+    gl.viewport(0, 0, canvas.width, canvas.height);
+    if (uTime) gl.uniform1f(uTime, t * 0.001);
+    if (uRes) gl.uniform2f(uRes, canvas.width, canvas.height);
+    if (uMouse) gl.uniform2f(uMouse, mouse.x, mouse.y);
+    gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+    requestAnimationFrame(render);
+  }
+  render(0);
+})();
+</script>
+</div>
+<!-- STITCH_SHADER_END:ANIMATION_3 -->
+<!-- Page Transition Mask (Tire Logo) -->
+<div class="fixed inset-0 z-[100] flex items-center justify-center bg-background transition-opacity duration-1000" id="loader">
+<div class="relative w-48 h-48">
+<!-- STITCH_SVG_START:ANIMATION_1 class="w-full h-full animate-spin-slow" --><div class="w-full h-full animate-spin-slow" id="animated-svg-ANIMATION_1" style="display:block;"><svg viewbox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+<circle cx="50" cy="50" fill="none" r="45" stroke="currentColor" stroke-width="8"></circle>
+<circle cx="50" cy="50" fill="currentColor" r="10"></circle>
+<path d="M50 5 L50 95 M5 50 L95 50 M18 18 L82 82 M18 82 L82 18" stroke="currentColor" stroke-linecap="round" stroke-width="4"></path>
+<circle cx="50" cy="50" fill="none" r="35" stroke="currentColor" stroke-dasharray="4 4" stroke-width="2"></circle>
+</svg></div><!-- STITCH_SVG_END:ANIMATION_1 -->
+<div class="absolute inset-0 flex items-center justify-center">
+<span class="font-headline-lg text-primary-container tracking-tighter">V</span>
+</div>
+</div>
+</div>
+<!-- TopNavBar -->
+<header class="fixed top-0 left-0 w-full z-50 bg-background/60 dark:bg-background/60 backdrop-blur-xl border-b border-outline-variant/10 shadow-[0_0_20px_rgba(0,242,255,0.1)]">
+<div class="flex justify-between items-center h-20 px-margin-desktop max-w-container-max mx-auto">
+<a id="logo-link" href="#" class="flex items-center gap-4 group cursor-pointer">
+<div class="w-10 h-10 flex items-center justify-center">
+<!-- STITCH_SVG_START:ANIMATION_1 class="w-full h-full text-primary-container animate-spin-slow" --><div class="w-full h-full text-primary-container animate-spin-slow" id="animated-svg-ANIMATION_1" style="display:block;"><svg viewbox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+<circle cx="50" cy="50" fill="none" r="45" stroke="currentColor" stroke-width="8"></circle>
+<circle cx="50" cy="50" fill="currentColor" r="10"></circle>
+<path d="M50 5 L50 95 M5 50 L95 50 M18 18 L82 82 M18 82 L82 18" stroke="currentColor" stroke-linecap="round" stroke-width="4"></path>
+<circle cx="50" cy="50" fill="none" r="35" stroke="currentColor" stroke-dasharray="4 4" stroke-width="2"></circle>
+</svg></div><!-- STITCH_SVG_END:ANIMATION_1 -->
+</div>
+<span class="font-headline-lg text-headline-lg font-black text-primary-container tracking-tighter">VOLT EV</span>
+</a>
+<nav class="hidden md:flex items-center gap-8">
+<a class="nav-link font-body-md text-body-md uppercase tracking-widest text-on-surface-variant hover:text-primary transition-colors" data-target="home" href="#">Home</a>
+<a class="nav-link font-body-md text-body-md uppercase tracking-widest text-on-surface-variant hover:text-primary transition-colors" data-target="product" href="#">Product</a>
+<a class="nav-link font-body-md text-body-md uppercase tracking-widest text-on-surface-variant hover:text-primary transition-colors" data-target="projects" href="#">Projects</a>
+<a class="nav-link font-body-md text-body-md uppercase tracking-widest text-primary font-bold border-b-2 border-primary-container pb-1" data-target="blogs" href="#">Blogs</a>
+<a class="nav-link font-body-md text-body-md uppercase tracking-widest text-on-surface-variant hover:text-primary transition-colors" data-target="about" href="#">About Us</a>
+<a class="nav-link font-body-md text-body-md uppercase tracking-widest text-on-surface-variant hover:text-primary transition-colors" data-target="contact" href="#">Contact</a>
+</nav>
+<a class="nav-link px-6 py-2 bg-primary-container text-on-primary-container font-bold rounded-lg corona-glow transition-all duration-300 active:scale-95 flex items-center justify-center" data-target="contact" href="#">
+                Test Drive
+            </a>
+</div>
+</header>
+<main class="relative z-10 min-h-screen flex items-center justify-center px-margin-mobile md:px-margin-desktop py-24">
+<!-- Registration Bento-style Layout -->
+<div class="w-full max-w-6xl grid grid-cols-1 lg:grid-cols-12 gap-gutter">
+<!-- Left Side: Progress & Status (Telemetry Chips) -->
+<div class="lg:col-span-3 flex flex-col justify-between order-2 lg:order-1">
+<div class="glass-panel p-8 rounded-xl flex flex-col gap-8 scanline-effect">
+<h2 class="font-label-sm text-label-sm text-primary-container/50 uppercase tracking-[0.3em]">System Progress</h2>
+<div class="flex flex-col gap-12">
+<!-- Step 1 -->
+<div class="flex items-start gap-4 group cursor-pointer" onclick="goToStep(1)">
+<div class="w-2 h-12 bg-primary-container transition-all duration-500 shadow-[0_0_15px_#00f2ff]" id="step-indicator-1"></div>
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm step-active" id="step-label-1">AUTH.01</span>
+<span class="font-headline-lg text-xl text-primary mt-1">Identity</span>
+</div>
+</div>
+<!-- Step 2 -->
+<div class="flex items-start gap-4 group cursor-pointer" onclick="goToStep(2)">
+<div class="w-2 h-12 bg-outline-variant/30 transition-all duration-500" id="step-indicator-2"></div>
+<div class="flex flex-col opacity-40" id="step-label-2-container">
+<span class="font-label-sm text-label-sm">SEC.02</span>
+<span class="font-headline-lg text-xl text-on-surface-variant mt-1">Encryption</span>
+</div>
+</div>
+<!-- Step 3 -->
+<div class="flex items-start gap-4 group cursor-pointer" onclick="goToStep(3)">
+<div class="w-2 h-12 bg-outline-variant/30 transition-all duration-500" id="step-indicator-3"></div>
+<div class="flex flex-col opacity-40" id="step-label-3-container">
+<span class="font-label-sm text-label-sm">DRIVE.03</span>
+<span class="font-headline-lg text-xl text-on-surface-variant mt-1">Configuration</span>
+</div>
+</div>
+</div>
+<div class="mt-8 pt-8 border-t border-outline-variant/20">
+<div class="flex justify-between mb-2">
+<span class="font-label-sm text-label-sm text-on-surface-variant">SYNC STATUS</span>
+<span class="font-label-sm text-label-sm text-primary">STABLE</span>
+</div>
+<div class="h-1 bg-outline-variant/20 rounded-full overflow-hidden">
+<div class="h-full bg-primary-container w-1/3 transition-all duration-700 shadow-[0_0_10px_#00f2ff]" id="progress-bar-internal"></div>
+</div>
+</div>
+</div>
+<!-- Telemetry Chips (Bottom Left) -->
+<div class="hidden lg:flex gap-4 mt-gutter">
+<div class="glass-panel p-4 flex-1 rounded-lg">
+<p class="font-label-sm text-label-sm text-on-surface-variant/40 mb-1">LATENCY</p>
+<p class="font-label-sm text-label-sm text-primary">12ms</p>
+</div>
+<div class="glass-panel p-4 flex-1 rounded-lg">
+<p class="font-label-sm text-label-sm text-on-surface-variant/40 mb-1">ENCRYPTION</p>
+<p class="font-label-sm text-label-sm text-primary">AES-256</p>
+</div>
+</div>
+</div>
+<!-- Center: Interactive Input Canvas -->
+<div class="lg:col-span-9 order-1 lg:order-2">
+<div class="glass-panel min-h-[600px] p-8 md:p-16 rounded-xl relative overflow-hidden flex flex-col justify-center">
+<!-- Decorative HUD elements -->
+<div class="absolute top-0 right-0 p-8">
+<span class="material-symbols-outlined text-primary-container/20 text-6xl">blur_on</span>
+</div>
+<div class="absolute bottom-0 left-0 p-8">
+<div class="flex gap-1">
+<div class="w-1 h-4 bg-primary-container"></div>
+<div class="w-1 h-3 bg-primary-container/60"></div>
+<div class="w-1 h-2 bg-primary-container/30"></div>
+</div>
+</div>
+<!-- Registration Steps Container -->
+<div class="relative w-full max-w-2xl mx-auto">
+<!-- Step 1: Personal Details -->
+<div class="transition-all duration-500 transform opacity-100 translate-x-0" id="form-step-1">
+<h1 class="font-display-lg text-display-lg text-primary mb-2">Initialize Core.</h1>
+<p class="font-body-md text-on-surface-variant mb-12 max-w-md">Your VOLT ID is the universal key to your driving ecosystem and global charging network.</p>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+<div class="flex flex-col gap-2">
+<label class="font-label-sm text-label-sm text-primary-container tracking-widest">FIRST NAME</label>
+<div class="glow-border border-b border-outline-variant bg-transparent transition-all">
+<input class="w-full bg-transparent border-none py-4 text-headline-lg focus:ring-0 placeholder:text-outline-variant/30" placeholder="LEWIS" type="text"/>
+</div>
+</div>
+<div class="flex flex-col gap-2">
+<label class="font-label-sm text-label-sm text-primary-container tracking-widest">LAST NAME</label>
+<div class="glow-border border-b border-outline-variant bg-transparent transition-all">
+<input class="w-full bg-transparent border-none py-4 text-headline-lg focus:ring-0 placeholder:text-outline-variant/30" placeholder="HAMILTON" type="text"/>
+</div>
+</div>
+</div>
+<div class="mt-12">
+<button class="group flex items-center gap-6 text-primary hover:text-primary-container transition-colors" onclick="nextStep(2)">
+<span class="font-headline-lg text-2xl uppercase tracking-widest">PROCEED TO SECURITY</span>
+<div class="w-12 h-12 rounded-full border border-primary-container/30 flex items-center justify-center group-hover:bg-primary-container group-hover:text-on-primary-container transition-all">
+<span class="material-symbols-outlined">arrow_forward</span>
+</div>
+</button>
+</div>
+</div>
+<!-- Step 2: Credentials (Initially Hidden) -->
+<div class="hidden transition-all duration-500 transform opacity-0 translate-x-20" id="form-step-2">
+<h1 class="font-display-lg text-display-lg text-primary mb-2">Secure Link.</h1>
+<p class="font-body-md text-on-surface-variant mb-12 max-w-md">Establish an encrypted portal for vehicle access and telemetry control.</p>
+<div class="flex flex-col gap-10">
+<div class="flex flex-col gap-2">
+<label class="font-label-sm text-label-sm text-primary-container tracking-widest">EMAIL PORTAL</label>
+<div class="glow-border border-b border-outline-variant bg-transparent transition-all">
+<input class="w-full bg-transparent border-none py-4 text-headline-lg focus:ring-0 placeholder:text-outline-variant/30" placeholder="PILOT@VOLT.IO" type="email"/>
+</div>
+</div>
+<div class="flex flex-col gap-2">
+<label class="font-label-sm text-label-sm text-primary-container tracking-widest">ENCRYPTION KEY (PASSWORD)</label>
+<div class="glow-border border-b border-outline-variant bg-transparent transition-all">
+<input class="w-full bg-transparent border-none py-4 text-headline-lg focus:ring-0 placeholder:text-outline-variant/30" placeholder="••••••••••••" type="password"/>
+</div>
+</div>
+</div>
+<div class="mt-12 flex items-center justify-between">
+<button class="font-label-sm text-label-sm text-on-surface-variant hover:text-primary uppercase tracking-widest transition-colors flex items-center gap-2" onclick="nextStep(1)">
+<span class="material-symbols-outlined text-sm">arrow_back</span> Back
+                                </button>
+<button class="group flex items-center gap-6 text-primary hover:text-primary-container transition-colors" onclick="nextStep(3)">
+<span class="font-headline-lg text-2xl uppercase tracking-widest">FINALIZING CONFIG</span>
+<div class="w-12 h-12 rounded-full border border-primary-container/30 flex items-center justify-center group-hover:bg-primary-container group-hover:text-on-primary-container transition-all">
+<span class="material-symbols-outlined">verified_user</span>
+</div>
+</button>
+</div>
+</div>
+<!-- Step 3: Vehicle Preference (Initially Hidden) -->
+<div class="hidden transition-all duration-500 transform opacity-0 translate-x-20" id="form-step-3">
+<h1 class="font-display-lg text-display-lg text-primary mb-2">Set Trajectory.</h1>
+<p class="font-body-md text-on-surface-variant mb-12 max-w-md">Select your primary interface for the VOLT ecosystem.</p>
+<div class="grid grid-cols-2 gap-6">
+<div class="group relative glass-panel p-6 rounded-xl border border-primary-container/50 cursor-pointer hover:border-primary-container transition-all" onclick="selectModel(this)">
+<div class="absolute top-4 right-4 w-4 h-4 rounded-full border-2 border-primary-container bg-primary-container shadow-[0_0_8px_#00f2ff]"></div>
+<p class="font-label-sm text-label-sm text-primary mb-1">MODEL V</p>
+<p class="font-headline-lg text-lg text-on-surface">PERFORMANCE</p>
+<div class="mt-8 h-24 flex items-end">
+<div class="w-full h-1 bg-gradient-to-r from-primary-container to-transparent opacity-30"></div>
+</div>
+</div>
+<div class="group relative glass-panel p-6 rounded-xl border border-outline-variant/30 cursor-pointer hover:border-primary-container/50 transition-all" onclick="selectModel(this)">
+<div class="absolute top-4 right-4 w-4 h-4 rounded-full border-2 border-outline-variant/30 bg-transparent"></div>
+<p class="font-label-sm text-label-sm text-on-surface-variant mb-1">MODEL S</p>
+<p class="font-headline-lg text-lg text-on-surface">ENDURANCE</p>
+<div class="mt-8 h-24 flex items-end">
+<div class="w-full h-1 bg-gradient-to-r from-outline-variant to-transparent opacity-30"></div>
+</div>
+</div>
+</div>
+<div class="mt-12">
+<button class="w-full bg-primary-container text-on-primary-container py-6 rounded-lg font-headline-lg text-2xl uppercase tracking-[0.2em] hover:shadow-[0_0_30px_rgba(0,242,255,0.4)] transition-all flex items-center justify-center gap-4 active:scale-95 duration-150 ease-in-out" onclick="completeRegistration()">
+                                    ENGAGE DRIVE <span class="material-symbols-outlined">bolt</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Footer Cluster -->
+<footer class="fixed bottom-0 left-0 w-full z-50 py-8 px-margin-desktop bg-gradient-to-t from-background to-transparent pointer-events-none">
+<div class="max-w-container-max mx-auto flex flex-col md:flex-row justify-between items-center gap-4 pointer-events-auto">
+<p class="font-label-sm text-label-sm text-on-surface-variant/40">© 2024 VOLT ELECTRIC PERFORMANCE. ALL RIGHTS RESERVED.</p>
+<div class="flex gap-8">
+<a class="font-label-sm text-label-sm text-on-surface-variant/40 hover:text-primary transition-colors" href="#">PRIVACY</a>
+<a class="font-label-sm text-label-sm text-on-surface-variant/40 hover:text-primary transition-colors" href="#">TERMS</a>
+<a class="font-label-sm text-label-sm text-on-surface-variant/40 hover:text-primary transition-colors" href="#">INFRASTRUCTURE</a>
+</div>
+</div>
+</footer>
+<!-- Scripts for Interaction -->
+<script>
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                const loader = document.getElementById('loader');
+                loader.style.opacity = '0';
+                setTimeout(() => loader.style.display = 'none', 1000);
+            }, 1200);
+
+            // Parse URL Parameter to determine Version 1 or Version 2 paths
+            const urlParams = new URLSearchParams(window.location.search);
+            const version = urlParams.get('v') || '1';
+            
+            // Define paths based on version
+            const paths = {
+                '1': {
+                    home: '../lumina_ev_home/code.html',
+                    product: '../lumina_ev_product_detail_1/code.html',
+                    projects: '../lumina_ev_our_projects_1/code.html',
+                    blogs: './code.html?v=1',
+                    about: '../lumina_ev_about_us_1/code.html',
+                    contact: '../lumina_ev_contact_us_1/code.html'
+                },
+                '2': {
+                    home: '../lumina_ev_home_transition_system/code.html',
+                    product: '../lumina_ev_product_detail_2/code.html',
+                    projects: '../lumina_ev_our_projects_2/code.html',
+                    blogs: './code.html?v=2',
+                    about: '../lumina_ev_about_us_2/code.html',
+                    contact: '../lumina_ev_contact_us_2/code.html'
+                }
+            };
+
+            const currentPaths = paths[version] || paths['1'];
+
+            // Update all links with class "nav-link" based on their data-target
+            document.querySelectorAll('.nav-link').forEach(link => {
+                const target = link.getAttribute('data-target');
+                if (target && currentPaths[target]) {
+                    link.setAttribute('href', currentPaths[target]);
+                }
+            });
+
+            // Update logo link too
+            const logoLink = document.getElementById('logo-link');
+            if (logoLink) {
+                logoLink.setAttribute('href', currentPaths.home);
+            }
+        });
+
+        function nextStep(step) {
+            // Hide all steps
+            const steps = [1, 2, 3];
+            steps.forEach(s => {
+                const el = document.getElementById(`form-step-${s}`);
+                el.classList.add('hidden');
+                el.classList.remove('opacity-100', 'translate-x-0');
+                el.classList.add('opacity-0', 'translate-x-20');
+            });
+
+            // Show target step
+            const target = document.getElementById(`form-step-${step}`);
+            target.classList.remove('hidden');
+            setTimeout(() => {
+                target.classList.remove('opacity-0', 'translate-x-20');
+                target.classList.add('opacity-100', 'translate-x-0');
+            }, 50);
+
+            // Update Left Indicators
+            updateProgressIndicators(step);
+        }
+
+        function updateProgressIndicators(activeStep) {
+            for (let i = 1; i <= 3; i++) {
+                const indicator = document.getElementById(`step-indicator-${i}`);
+                const label = document.getElementById(`step-label-${i}`);
+                const container = document.getElementById(`step-label-${i}-container`);
+
+                if (i <= activeStep) {
+                    indicator.classList.remove('bg-outline-variant/30');
+                    indicator.classList.add('bg-primary-container', 'shadow-[0_0_15px_#00f2ff]');
+                    if (container) container.classList.remove('opacity-40');
+                    if (label) label.classList.add('step-active');
+                } else {
+                    indicator.classList.add('bg-outline-variant/30');
+                    indicator.classList.remove('bg-primary-container', 'shadow-[0_0_15px_#00f2ff]');
+                    if (container) container.classList.add('opacity-40');
+                    if (label) label.classList.remove('step-active');
+                }
+            }
+
+            // Update Progress Bar
+            const bar = document.getElementById('progress-bar-internal');
+            bar.style.width = (activeStep / 3 * 100) + '%';
+        }
+
+        function selectModel(element) {
+            // Clear others
+            element.parentElement.querySelectorAll('.glass-panel').forEach(card => {
+                card.classList.remove('border-primary-container');
+                card.classList.add('border-outline-variant/30');
+                card.querySelector('div.absolute').classList.remove('bg-primary-container', 'shadow-[0_0_8px_#00f2ff]', 'border-primary-container');
+                card.querySelector('div.absolute').classList.add('bg-transparent', 'border-outline-variant/30');
+            });
+
+            // Set active
+            element.classList.remove('border-outline-variant/30');
+            element.classList.add('border-primary-container');
+            const dot = element.querySelector('div.absolute');
+            dot.classList.remove('bg-transparent', 'border-outline-variant/30');
+            dot.classList.add('bg-primary-container', 'shadow-[0_0_8px_#00f2ff]', 'border-primary-container');
+        }
+
+        function completeRegistration() {
+            // Re-trigger loader for transition feel
+            const loader = document.getElementById('loader');
+            loader.style.display = 'flex';
+            setTimeout(() => loader.style.opacity = '1', 50);
+            
+            setTimeout(() => {
+                alert('Initialization Complete. Welcome Pilot.');
+                window.location.reload();
+            }, 2000);
+        }
+
+        function goToStep(step) {
+            nextStep(step);
+        }
+    </script>
+</body></html>
